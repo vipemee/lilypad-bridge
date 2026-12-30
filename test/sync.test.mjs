@@ -61,6 +61,22 @@ test('what is deleted goes to the trash, or is kept here for 30 days', async (t)
   assert.deepEqual(w.aside(), []);
 });
 
+test('a folder emptied here stays there when something came into it meanwhile', async (t) => {
+  const w = await synced(t, { ...ten, 'Plain/sub/b.md': 'b' });
+  w.drop('Plain/sub');
+  w.during = ({ method, to }) => {
+    if (method !== 'MOVE' || !to.endsWith('b.md')) return;
+    w.during = ({ method: next, path: p }) => {
+      if (next !== 'PROPFIND' || p !== 'Notes/Plain/sub') return;
+      w.during = null;
+      w.phone.write('Plain/sub/c.md', 'c');
+    };
+  };
+  await w.run();
+  await w.run();
+  w.both({ ...ten, 'Plain/sub/c.md': 'c' });
+});
+
 test('deleted on one side and changed on the other: the change wins', async (t) => {
   const w = await synced(t, { 'Plain/a.md': 'a', 'Plain/b.md': 'b', 'Plain/c.md': 'c' });
   w.phone.remove('Plain/a.md');

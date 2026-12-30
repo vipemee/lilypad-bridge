@@ -53,8 +53,8 @@ export class Remote {
   }
 
   /**
-   * To `LilyPad/trash/<time>/<where it was>`, as the phone does. [tag] is the version that is meant; [guard] is
-   * called before each change.
+   * To `LilyPad/trash/<time>/<where it was>`, as the phone does. [tag] is the version that is meant, undefined for a
+   * folder (Nextcloud compares only those of files); [guard] is called before each change.
    */
   async trash(path, tag, guard) {
     await this.ownTrash();
@@ -75,7 +75,8 @@ export class Remote {
         return await this.dav.move(from, to, { tag });
       } catch (e) {
         if (e.code === 'noParent') this.made.clear();
-        if (e.code !== 'changed' || later === MOST_LATER || (await this.stat(path))?.tag !== tag) throw e;
+        const now = e.code === 'changed' && later < MOST_LATER && await this.stat(path);
+        if (!now || (tag !== undefined && now.tag !== tag)) throw e;
       }
     }
   }

@@ -708,9 +708,11 @@ export class Sync {
         const here = at ? [...u.server.dirs].find(([, p]) => p === at)?.[0] : '';
         if (fs.existsSync(at ? this.local.at(this.place(u, here)) : this.local.at(u.here ?? u.name))) break;
         try {
-          const it = await this.remote.stat(join(top, at));
-          if (!it?.tag || (await this.remote.list(join(top, at))).length) break;
-          await this.remote.trash(join(top, at), it.tag, () => this.guard(u));
+          // Asked last of all: what would come into it after that goes to the trash with it, and is not lost.
+          await this.remote.trash(join(top, at), undefined, async () => {
+            if ((await this.remote.list(join(top, at))).length) throw new NotNow('no longer empty');
+            await this.guard(u);
+          });
         } catch (e) {
           if (ends(e)) throw e;
           break; // it does no harm there
