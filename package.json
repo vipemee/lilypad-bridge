@@ -1,0 +1,54 @@
+{
+  "name": "lilypad-bridge",
+  "productName": "LilyPad Bridge",
+  "version": "0.2.0-beta1",
+  "description": "Your LilyPad notes on your computer: a local folder with all of them, the encrypted ones readable, kept in step both ways with your Murena account.",
+  "homepage": "https://github.com/vipemee/lilypad-bridge",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vipemee/lilypad-bridge.git"
+  },
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:e2e": "electron test/e2e.mjs",
+    "dist": "electron-builder --publish never"
+  },
+  "dependencies": {
+    "pond-desktop": "git+https://github.com/vipemee/pond-desktop.git#2093b608a0d4b7e0a38e24fd3777b43839d29611"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.vipemee.lilypad.bridge",
+    "productName": "LilyPad Bridge",
+    "files": [
+      "electron/",
+      "src/",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "artifactName": "LilyPad-Bridge-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "electron/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "electron/icon.png",
+      "category": "Utility"
+    }
+  }
+}
