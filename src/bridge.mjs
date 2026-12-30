@@ -404,7 +404,7 @@ export class Bridge {
     const { folder, minutes, notes } = this.settings;
     const folders = (this.sync?.results ?? []).map((r) => ({ ...r, shared: this.isShared(r.id) }));
     return {
-      account: this.account && { login: this.account.login, server: new URL(this.account.server).host },
+      account: this.account && { login: this.account.login, server: new URL(this.account.server).host, url: this.account.server },
       signingIn: !!this.signingIn, folder, minutes, notes: this.settings.root ?? this.notes(), ownNotes: !!notes,
       paired: !!this.keys, pairing: !!this.pairing, unpaired: this.unpaired,
       needsPhone: folders.some((r) => r.hold === 'noKey') && !this.keys,

@@ -1,0 +1,46 @@
+// The texts of the page and the calls between the page and the program.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { compareTexts } from 'pond-desktop/texts';
+import { catalogues } from '../electron/texts.mjs';
+
+const read = (name) => fs.readFileSync(path.join(import.meta.dirname, '../electron', name), 'utf8');
+const [main, page, preload, html] = ['main.mjs', 'page.js', 'preload.cjs', 'index.html'].map(read);
+
+test('every text is in both languages, and used', () => {
+  assert.deepEqual(compareTexts(catalogues), []);
+  const said = main + page;
+  const made = /^(hold|stop|refuse)[A-Z]/; // put together from a code
+  for (const key of Object.keys(catalogues.en)) assert.ok(made.test(key) || said.includes(`'${key}'`), `not used: ${key}`);
+  for (const [, key] of said.matchAll(/\bt\('(\w+)'/g)) assert.ok(catalogues.en[key], `no such text: ${key}`);
+});
+
+test('there is a text for each code that the modules give', () => {
+  const src = fs.readdirSync(path.join(import.meta.dirname, '../src')).map((n) => fs.readFileSync(path.join(import.meta.dirname, '../src', n), 'utf8')).join('\n');
+  const big = (s) => s[0].toUpperCase() + s.slice(1);
+  const codes = (re) => [...new Set([...src.matchAll(re)].map((m) => m[1]))];
+  const has = (kind, list, least) => {
+    assert.ok(list.length >= least, `${kind}: ${list}`);
+    for (const c of list) assert.ok(catalogues.en[`${kind}${big(c)}`], `${kind}: ${c}`);
+  };
+  has('stop', codes(/new Stopped\('(\w+)'\)/g), 6);
+  has('refuse', codes(/refuse: '(\w+)'/g), 4);
+  has('hold', ['noKey', 'noMarker', 'older', 'notProven', 'unproven', 'clash', 'unusable', 'gone'], 8);
+});
+
+test('the phone’s button is named as in LilyPad Notes', () => {
+  assert.match(catalogues.en.phone1, /LilyPad Notes > Settings > Computers > “Scan the QR code”/);
+  assert.match(catalogues.fr.phone1, /LilyPad Notes > Réglages > Ordinateurs > « Scanner le code QR »/);
+});
+
+test('the page asks only what the program answers, and is shut in', () => {
+  const answered = [...main.matchAll(/^ {2}on\('(\w+)'/gm)].map((m) => m[1]).sort();
+  const offered = [...(/names = \[([^\]]*)\]/.exec(preload)[1]).matchAll(/'(\w+)'/g)].map((m) => m[1]).sort();
+  assert.deepEqual(offered, answered);
+  for (const [, name] of page.matchAll(/ask\('(\w+)'/g)) assert.ok(answered.includes(name), name);
+  assert.match(html, /default-src 'none'; script-src 'self'; style-src 'self'/);
+  assert.ok(!/unsafe|https?:/.test(html));
+  assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|\beval\b|\.style\b/.test(page));
+});
