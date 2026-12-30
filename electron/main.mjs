@@ -174,6 +174,7 @@ async function begin() {
   if (!(await hasKeychain(safeStorage))) return fatal('noKeychain');
   // The pairing is where the first bridge kept it. All the rest is in a folder of its own.
   const dir = path.join(app.getPath('userData'), 'sync');
+  fs.mkdirSync(dir, { recursive: true });
   const it = new Bridge({
     dir, name: os.hostname(), userAgent: `LilyPad Bridge ${app.getVersion()}`,
     account: secretFile(safeStorage, path.join(dir, 'account.sealed')),
@@ -204,4 +205,14 @@ if (onlyOne(app, open)) {
   app.on('window-all-closed', () => {}); // it goes on in the tray
   app.on('before-quit', () => bridge?.stop());
   app.whenReady().then(begin);
-} else app.exit();
+} else {
+  // The first bridge (0.1.0) has the same folder, so the one that runs may be it: this one never ran here then.
+  const data = app.getPath('userData');
+  if (fs.existsSync(path.join(data, 'bridge')) && !fs.existsSync(path.join(data, 'sync'))) {
+    app.whenReady().then(() => {
+      words.use([...app.getPreferredSystemLanguages(), app.getLocale()]);
+      dialog.showErrorBox('LilyPad Bridge', t('oldRuns'));
+      app.exit();
+    });
+  } else app.exit();
+}

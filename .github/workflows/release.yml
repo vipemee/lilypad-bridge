@@ -1,0 +1,39 @@
+name: Release
+
+# Pushing a tag such as v0.2.0-beta1 tests, builds, and makes a pre-release with both files.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: The tag is the version of the program
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - uses: actions/download-artifact@v5
+        with:
+          path: files
+          merge-multiple: true
+      - name: Pre-release with its install note
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            cat .github/install-note.md
+            echo
+            # What is new in this version.
+            awk -v v="## ${GITHUB_REF_NAME#v}" 'index($0, "## ") == 1 { on = index($0, v " ") == 1 || $0 == v; next } on' WHATSNEW.md
+          } > notes.md
+          (cd files && sha256sum * > ../SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" --prerelease --verify-tag --title "LilyPad Bridge ${GITHUB_REF_NAME#v}" --notes-file notes.md files/* SHA256SUMS.txt

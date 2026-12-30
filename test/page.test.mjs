@@ -32,7 +32,7 @@ test('there is a text for each code that the modules give', () => {
 
 test('the phone’s button is named as in LilyPad Notes', () => {
   assert.match(catalogues.en.phone1, /LilyPad Notes > Settings > Computers > “Scan the QR code”/);
-  assert.match(catalogues.fr.phone1, /LilyPad Notes > Réglages > Ordinateurs > « Scanner le code QR »/);
+  assert.match(catalogues.fr.phone1, /LilyPad Notes > Réglages > Ordinateurs > «\sScanner le code QR\s»/);
 });
 
 test('the page asks only what the program answers, and is shut in', () => {

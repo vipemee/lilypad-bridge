@@ -16,7 +16,8 @@
     "start": "electron .",
     "test": "node --test \"test/*.test.mjs\"",
     "test:e2e": "electron test/e2e.mjs",
-    "dist": "electron-builder --publish never"
+    "dist": "electron-builder --publish never",
+    "test:built": "node test/portable.mjs"
   },
   "dependencies": {
     "pond-desktop": "git+https://github.com/vipemee/pond-desktop.git#2093b608a0d4b7e0a38e24fd3777b43839d29611"
