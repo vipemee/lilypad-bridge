@@ -4,6 +4,8 @@ import { MARKER, MAX_NAME } from './format.mjs';
 
 export const sha = (data) => crypto.createHash('sha256').update(data).digest('hex');
 export const isText = (rel) => /\.(md|txt)$/i.test(rel);
+/** What LilyPad Notes shows and counts as a note; the rest, such as pictures, goes along with them. */
+export const isNote = (rel) => /[^/]\.md$/i.test(rel);
 export const parent = (rel) => rel.split('/').slice(0, -1).join('/');
 export const base = (rel) => rel.split('/').pop();
 export const join = (a, b) => (a && b ? `${a}/${b}` : a || b);

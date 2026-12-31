@@ -23,8 +23,20 @@
     "pond-desktop": "git+https://github.com/vipemee/pond-desktop.git#7a4da60e4c75608a6b0534f9f0b42817cd598b44"
   },
   "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-markdown": "6.5.3",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@highlightjs/cdn-assets": "11.13.0",
+    "@lezer/highlight": "1.2.5",
     "electron": "^45.6.1",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "esbuild": "0.28.2",
+    "katex": "0.19.1",
+    "markdown-it": "14.3.4",
+    "mermaid": "12.4.1"
   },
   "build": {
     "appId": "io.github.vipemee.lilypad.bridge",
