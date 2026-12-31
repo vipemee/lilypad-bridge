@@ -35,6 +35,12 @@ test('the notes come, and changes go both ways', async (t) => {
   await w.quiet();
 });
 
+test('notes are counted as LilyPad Notes does, other files apart', async (t) => {
+  const w = await synced(t, { 'loose.md': 'l', 'Plain/a.md': 'a', 'Plain/sub/B.MD': 'b', 'Plain/resources/p.png': 'p', 'Plain/resources/q.jpg': 'q', 'Plain/list.txt': 't', 'Other/pic.png': 'png' });
+  const counts = Object.fromEntries(Object.entries(await w.run()).map(([name, r]) => [name, [r.notes, r.others]]));
+  assert.deepEqual(counts, { '': [1, 0], Plain: [2, 3], Other: [0, 1] });
+});
+
 test('folders that did not change are not listed again, except once a day', async (t) => {
   const w = await synced(t, { 'A/a.md': 'a', 'A/s/b.md': 'b', 'B/c.md': 'c' });
   assert.equal(await w.quiet(), 1, 'one request when nothing happened');

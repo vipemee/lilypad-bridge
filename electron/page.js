@@ -2,6 +2,7 @@
 /* The page: drawn anew from the state each time it changes. All texts are put in as text, never as HTML. */
 
 const SIGNS = {
+  find: 'M10,3a7,7 0 1,0 4.3,12.5l5,5 1.6,-1.6 -5,-5A7,7 0 0,0 10,3zM10,5.2a4.8,4.8 0 1,1 0,9.6a4.8,4.8 0 0,1 0,-9.6z',
   folder: 'M10,4H4a2,2 0 0,0 -2,2v12a2,2 0 0,0 2,2h16a2,2 0 0,0 2,-2V8a2,2 0 0,0 -2,-2h-8z',
   locked: 'M7,10 V7 a5,5 0 0 1 10,0 v3 h1 a2,2 0 0 1 2,2 v7 a2,2 0 0 1 -2,2 H6 a2,2 0 0 1 -2,-2 v-7 a2,2 0 0 1 2,-2 z M9,10 h6 V7 a3,3 0 0 0 -6,0 z',
   shared: 'M16,11c1.66,0 2.99,-1.34 2.99,-3S17.66,5 16,5s-3,1.34 -3,3 1.34,3 3,3zM8,11c1.66,0 2.99,-1.34 2.99,-3S9.66,5 8,5 5,6.34 5,8s1.34,3 3,3zM8,13c-2.33,0 -7,1.17 -7,3.5V19h14v-2.5C15,14.17 10.33,13 8,13zM16,13c-0.29,0 -0.62,0.02 -0.97,0.05 1.16,0.84 1.97,1.97 1.97,3.45V19h6v-2.5c0,-2.33 -4.67,-3.5 -7,-3.5z',
@@ -9,7 +10,7 @@ const SIGNS = {
 const main = document.getElementById('main');
 let texts;
 let state;
-const ui = { settings: false, other: false, pairing: null, later: false, refused: null, typed: {} };
+const ui = { view: null, settings: false, other: false, pairing: null, later: false, refused: null, typed: {} };
 let drawn = '';
 
 const t = (key, values = {}) => (texts.all[key] ?? key).replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all);
@@ -27,13 +28,15 @@ function el(what, more = {}, ...inside) {
   return e;
 }
 
-function sign(name, label) {
+/** A sign, with a label beside it, or with a [title] only. */
+function sign(name, label, title) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('aria-hidden', 'true');
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   path.setAttribute('d', SIGNS[name]);
   svg.append(path);
+  if (title) return el(`span.chip.bare.${name}`, { role: 'img', 'aria-label': title, title }, svg);
   return label ? el(`span.chip.${name}`, {}, svg, label) : svg;
 }
 
@@ -45,7 +48,25 @@ function say(text) {
   quiet = setTimeout(() => { said.textContent = ''; }, 9000);
 }
 
-const problem = (code) => t({ offline: 'stopOffline', denied: 'stopDenied', busy: 'stopBusy', server: 'stopServer' }[code] ?? 'stopOther');
+const big = (s) => s[0].toUpperCase() + s.slice(1);
+const problem = (code) => texts.all[`cannot${big(code)}`] ?? t(/^E(BUSY|PERM|ACCES|EXIST|NOENT|NOTEMPTY|ROFS)$/.test(code) ? 'cannotNow' : { offline: 'stopOffline', denied: 'stopDenied', busy: 'stopBusy', server: 'stopServer' }[code] ?? 'stopOther');
+
+/** A question of the page itself. Resolves with what [opened]'s own answer gives, or null; [only]: nothing to cancel. */
+function dialog(title, inside, action, opened, only = false) {
+  return new Promise((done) => {
+    let value = null;
+    let answer;
+    const box = el('dialog', { 'aria-label': title, onclose: () => { box.remove(); done(value); } },
+      el('form', { onsubmit: (e) => {
+        e.preventDefault();
+        value = answer();
+        if (value) box.close();
+      } }, el('h2', {}, title), ...inside, el('div.row.end', {}, !only && el('button', { type: 'button', onclick: () => box.close() }, t('cancel')), el('button.main', { type: 'submit' }, action))));
+    document.body.append(box);
+    box.showModal();
+    answer = opened();
+  });
+}
 
 /** Asks the program; an error is told. */
 async function ask(name, ...args) {
@@ -115,8 +136,6 @@ function pairCard() {
 
 // ── the notes ──────────────────────────────────────────────────────────────
 
-const big = (s) => s[0].toUpperCase() + s.slice(1);
-
 function holdText(f) {
   if (f.hold === 'noKey') return t(state.paired ? 'holdNoKeyPaired' : 'holdNoKey');
   return t(`hold${big(f.hold)}`);
@@ -144,9 +163,15 @@ function lines(f) {
   return out;
 }
 
+/** "4 notes · 2 other files" */
+const counts = ({ notes, others }) => [
+  notes === 1 ? t('notes1') : t('notes', { n: notes }),
+  others && (others === 1 ? t('others1') : t('others', { n: others })),
+].filter(Boolean).join(' · ');
+
 const folderRow = (f) => el('li', {}, el('span.folder', {}, sign('folder')),
   el('div.top', {}, el('span.name', {}, f.id ? f.name : t('loose')), f.shared && sign('shared', t('shared')), f.encrypted && sign('locked', t('encrypted')),
-    f.files ? el('span.soft.small', {}, f.files === 1 ? t('notes1') : t('notes', { n: f.files })) : null),
+    f.notes || f.others ? el('span.soft.small', {}, counts(f)) : null),
   el('div.rest', {}, ...lines(f)));
 
 function stoppedNote() {
@@ -203,12 +228,42 @@ function settings() {
       state.oldCopy && el('p.soft.small', {}, t('oldCopy', { folder: state.oldCopy }))));
 }
 
+/** Says in one line, above the notes too, how the sync is. */
+function drawBar() {
+  const ready = !!state.folder;
+  document.getElementById('tabs').hidden = !ready;
+  for (const view of ['notes', 'sync']) document.getElementById(`tab-${view}`).setAttribute('aria-current', view === ui.view ? 'page' : 'false');
+  const has = (what) => state.folders.some(what);
+  const [text, kind] = !state.account || state.stopped ? [t('barStopped'), 'asks'] : has((f) => f.question) ? [t('barQuestion'), 'asks']
+    : has((f) => f.hold || f.state === 'error' || f.skipped.length) || state.unpaired ? [t('barProblem'), 'asks'] : state.working ? [when(), ''] : state.at ? [t('barOk'), 'ok'] : [when(), ''];
+  const bar = document.getElementById('bar');
+  bar.hidden = !ready;
+  bar.className = kind;
+  bar.textContent = text;
+  bar.title = when();
+}
+
+async function showView(view) {
+  if (view !== ui.view && ui.view === 'notes') await Notebook.save();
+  ui.view = view;
+  document.body.classList.toggle('notes-view', view === 'notes');
+  document.getElementById('notes').hidden = view !== 'notes';
+  main.hidden = view === 'notes';
+  drawBar();
+}
+
 function draw(always = false) {
   if (ui.pairing && state.paired) endPairing();
   const now = JSON.stringify(state);
   if (!always && now === drawn) return;
   drawn = now;
-  const focus = document.activeElement?.id;
+  if (!state.folder) Notebook.stop();
+  else Notebook.start();
+  const view = !state.folder ? 'sync' : ui.view ?? (state.account ? 'notes' : 'sync');
+  if (view !== ui.view) showView(view);
+  drawBar();
+  Notebook.redraw();
+  const focus = main.contains(document.activeElement) ? document.activeElement.id : null;
   const at = window.scrollY;
   const first = !state.account || !state.folder;
   main.replaceChildren(...[
@@ -217,7 +272,7 @@ function draw(always = false) {
       : !state.folder ? [stoppedNote(), done(state.account.login), folderCard(), later(3, t('phoneTitle')), el('div.row', {}, button(t('signOut'), () => ask('signOut'), 'quiet'))]
         : notesView()),
     el('p.soft.small', {}, first ? null : t('closing')),
-    el('div.row', {}, el('span.soft.small', {}, t('version', { version: state.version })), button(t('releases'), () => ask('releases'), 'quiet.small'), el('span.grow'), button(t('quit'), () => ask('quit'), 'quiet.small')),
+    el('div.row', {}, el('span.soft.small', {}, t('version', { version: state.version })), button(t('releases'), () => ask('releases'), 'quiet.small'), button(t('licences'), async () => { const { text } = await ask('licences'); if (text) dialog(t('licences'), [el('pre', { tabIndex: 0 }, text)], t('close'), () => () => true, true); }, 'quiet.small'), el('span.grow'), button(t('quit'), () => ask('quit'), 'quiet.small')),
   ].filter(Boolean));
   if (focus) document.getElementById(focus)?.focus();
   window.scrollTo(0, at);
@@ -226,6 +281,13 @@ function draw(always = false) {
 (async () => {
   texts = await window.bridge.texts();
   document.documentElement.lang = texts.lang;
+  for (const [view, name] of [['notes', t('notesTab')], ['sync', t('syncTab')]]) {
+    const tab = document.getElementById(`tab-${view}`);
+    tab.textContent = name;
+    tab.onclick = () => showView(view);
+  }
+  document.getElementById('bar').onclick = () => showView('sync');
+  window.bridge.onFlush(() => Notebook.save().finally(() => window.bridge.flushed()));
   window.bridge.onState((s) => {
     state = s;
     draw();

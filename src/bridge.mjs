@@ -61,6 +61,7 @@ export class Bridge {
     const kept = paired && JSON.parse(paired);
     this.pairing = kept?.pairing ?? null;
     this.keys = kept?.keys ?? null;
+    this.places = this.settings.places ?? {};
   }
 
   set(changes) {
@@ -156,6 +157,7 @@ export class Bridge {
     const dav = this.dav(readingPolicy({ notes: () => this.notes(), pairingId: () => this.pairing?.id }));
     if (this.pairing) await this.listen(await this.ask(dav, messagePath(this.pairing.id)));
     const places = await this.ask(dav, PLACES);
+    const before = JSON.stringify(this.places);
     if (places === null) this.places = {};
     else if (places) {
       try {
@@ -165,6 +167,8 @@ export class Bridge {
         this.o.log('shared folders: not understood');
       }
     }
+    // For the notes window, when it is opened without a network.
+    if (JSON.stringify(this.places) !== before) this.set({ places: this.places });
   }
 
   /** What the phone says to this computer. */
@@ -189,6 +193,21 @@ export class Bridge {
 
   isShared(id) {
     return Object.values(this.places).some((p) => typeof p?.folder === 'string' && fold(p.folder) === id && p.notes === this.settings.root);
+  }
+
+  /** Whether the folder [name] at the top is encrypted, as far as this computer ever knew; also when signed out. */
+  isEncrypted(name) {
+    const { root } = this.settings;
+    if (!root) return false;
+    const id = fold(name);
+    if (this.keys?.notes === root && Object.keys(this.keys.folders).some((f) => fold(f) === id)) return true;
+    if (this.sync) return this.sync.isLocked(name);
+    const file = path.join(this.stateDir(), 'memory.json');
+    try {
+      return fs.existsSync(file) && Object.hasOwn(JSON.parse(fs.readFileSync(file, 'utf8')).locked, id);
+    } catch {
+      return true; // not known: nothing is taken out of it without a question
+    }
   }
 
   // ── the phone ────────────────────────────────────────────────────────────
@@ -285,9 +304,14 @@ export class Bridge {
     this.progress = null;
   }
 
+  stateDir() {
+    const { root, account } = this.settings;
+    return path.join(this.o.dir, 'state', crypto.createHash('sha256').update(`${account}\n${root}`).digest('hex').slice(0, 16));
+  }
+
   makeSync() {
-    const { folder, root, account } = this.settings;
-    const dir = path.join(this.o.dir, 'state', crypto.createHash('sha256').update(`${account}\n${root}`).digest('hex').slice(0, 16));
+    const { folder, root } = this.settings;
+    const dir = this.stateDir();
     return new Sync({
       connect: (policy) => this.dav(policy), userId: this.account.userId, notes: root, folder, dir, now: this.o.now, log: this.o.log,
       keys: () => (this.keys?.notes === root ? this.keys.folders : {}),

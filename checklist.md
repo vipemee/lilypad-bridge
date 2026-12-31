@@ -1,8 +1,26 @@
 # Checklist — tasks for the owner
 
-## Try 0.2.0-beta1
+## Try the notes window (0.3.0-beta1)
 
-From the [release page](https://github.com/vipemee/lilypad-bridge/releases/tag/v0.2.0-beta1). Best with a copy of your notes put aside first.
+From the [release page](https://github.com/vipemee/lilypad-bridge/releases/tag/v0.3.0-beta1).
+
+After lb1 to lb5 below. Best with a copy of your notes put aside first.
+
+- [ ] **ed1** Open the window: "Notes" comes first, with your folders and notes, also with the network off. The state of the sync at the top; "Sync and settings" is easy to find.
+- [ ] **ed2** Search a word, with a small mistake too. Open a note: it looks as on the phone (table, tick boxes, picture, formula, diagram). Tick a box: it is ticked on the phone.
+- [ ] **ed3** Edit a note of a plain, a shared and an encrypted folder; close the window right after the last key. All is on the phone.
+- [ ] **ed4** Leave a note open in the editor and change another line of it on the phone: the change comes in by itself. Then the same line on both sides: a message, and a copy "(conflict …)".
+- [ ] **ed5** Have the same note open in Obsidian or another editor, and write in one, then in the other: nothing is lost.
+- [ ] **ed6** New note, rename, move to another folder, delete: the trash of the computer has it, and the phone follows. Moving out of an encrypted folder, or into a shared one, asks first.
+- [ ] **ed7** Rename an ordinary folder, then delete a small one: a second question then comes under "Sync and settings". Clear enough, or once too many?
+- [ ] **ed8** New recipe: ingredients and quantities are proposed from your other recipes. "Send ingredients", then paste in FrogTick, Signal or a mail: is copying what you want on a computer?
+- [ ] **ed9** With all your real notes: does the window open fast, and does the search answer at once?
+- [ ] **ed10** The keys at the bottom of the empty window (Ctrl+K, Ctrl+N, Ctrl+E, Ctrl+F, F2), dark mode, and a narrow window.
+- [ ] **ed11** On Linux, if you have one at hand: ed1 to ed3.
+
+## Try the sync (since 0.2.0-beta1)
+
+With the newest version; what lb1 to lb12 did with 0.2.0-beta1 need not be done again. The sync and the settings are now under "Sync and settings". Best with a copy of your notes put aside first.
 
 - [ ] **lb1** Quit and uninstall the old LilyPad Bridge, start the new file. First screen: is it clear what it does and why? (If the old one still runs, a message says to quit it.)
 - [ ] **lb2** "Sign in with the browser": Murena's page opens, and the program goes on by itself after you agree. In your account's security settings there is a new entry "LilyPad Bridge".

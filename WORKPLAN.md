@@ -13,9 +13,18 @@
 - [ ] LB-14 An encrypted folder deleted, then remade as a plain one of the same name, stays "Stopped to be safe": ask whether it is a new folder.
 
 ## P1 — next
+- [x] LB-15 The notes of a folder are counted as in LilyPad Notes, other files apart (owner, 2026-12-31).
 - [x] LB-9 LilyPad Notes 0.1.0-beta18: "Associated device" in the main menu, with "Pair LilyPad Bridge…" and "Unpair…"; its README and tour say where this program is (in lilypad-notes).
 - [x] LB-10 lilypad-notes: take out `bridge/` once this version is out.
 
+## P1 — the notes window (owner, 2026-12-30; replaces the idea LB-11)
+- [x] LB-16 Its design ([docs/DESIGN.md](docs/DESIGN.md), "The notes window").
+- [x] LB-17 The phone's rules for texts, links, search and recipes, with its tests.
+- [x] LB-18 Folders, list, search, and the phone's read view in a frame of its own.
+- [x] LB-19 Editing with CodeMirror 6; saving, merging with what changes on the disk, nothing lost.
+- [x] LB-20 New note and folder, rename, move, delete.
+- [x] LB-21 Recipes: new recipe, "Send ingredients".
+- [x] LB-22 End-to-end test in both languages, CI, README, owner tests ed1 and on.
+
 ## P2 — ideas, not decided
-- [ ] LB-11 A window to list, search, read and edit notes. Another phase: `src/` is kept apart from the window for it, and has nothing for it yet.
 - [ ] LB-12 Signing the Windows file.

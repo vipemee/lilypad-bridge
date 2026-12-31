@@ -8,8 +8,11 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { app, BrowserWindow, dialog, nativeTheme, safeStorage, shell } from 'electron';
+// Before the program is ready, as in the program itself: it names the address of the read view.
+import '../electron/reader.mjs';
 import { fakeCloud } from 'pond-desktop/testing';
 import { newPairing } from '../src/format.mjs';
+import { notesWindow } from './e2e-notes.mjs';
 import { Phone, phoneSays } from './phone.mjs';
 import { readTree, watchSecrets } from './world.mjs';
 
@@ -37,7 +40,7 @@ Object.assign(process.env, { APPDATA: path.join(root, 'appdata'), LOCALAPPDATA: 
 
 const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
 let window;
-const js = (code) => window.webContents.executeJavaScript(code);
+const js = (code) => window.webContents.executeJavaScript(code).catch((e) => { throw new Error(`${e.message}\n${code}`); });
 async function until(what, told, ms = 30_000) {
   for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) {
     try {
@@ -65,7 +68,7 @@ async function look(name) {
   await js(`(() => {
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) walk.currentNode.data = walk.currentNode.data.replaceAll(${JSON.stringify(home)}, 'C:\\\\Users\\\\Alice').replace(/127\\.0\\.0\\.1:\\d+/, 'murena.io');
-    document.activeElement?.blur();
+    if (!document.querySelector('.options:not([hidden]), .menu:not([hidden])')) document.activeElement?.blur();
   })()`);
   const tall = await js('document.documentElement.scrollHeight');
   const [w, h] = window.getContentSize();
@@ -121,7 +124,19 @@ async function run() {
   await until(() => BrowserWindow.getAllWindows().length, 'window');
   [window] = BrowserWindow.getAllWindows();
   const faults = [];
-  window.webContents.on('console-message', (e) => { if (['warning', 'error'].includes(e.level)) faults.push(e.message); });
+  const listen = () => window.webContents.on('console-message', (e) => { if (['warning', 'error'].includes(e.level)) faults.push(e.message); });
+  listen();
+  /** Closed as the user does, and opened again. */
+  const again = async () => {
+    const old = window;
+    old.close();
+    await until(() => old.isDestroyed(), 'closed');
+    app.emit('second-instance', {}, [], '');
+    await until(() => BrowserWindow.getAllWindows().length, 'window');
+    [window] = BrowserWindow.getAllWindows();
+    listen();
+    await until(() => js('document.readyState === "complete" && !!document.getElementById("tab-notes")?.textContent && !document.getElementById("notes").hidden'), 'the notes');
+  };
 
   // The page is shut in.
   const prefs = window.webContents.getLastWebPreferences();
@@ -176,7 +191,7 @@ async function run() {
   await click(T.syncNow);
   await until(() => readTree(folder)['Journal/Tuesday.md'] === 'Edited on the phone.\n' && readTree(folder)['Holidays/Train.md'] === 'Track 9\n', 'changes from the phone');
   await until(async () => (await js('document.querySelectorAll(".state.ok").length')) === 4 && (await text()).includes(T.lastSync.split('{')[0]), 'all up to date');
-  assert.equal(await js('document.querySelectorAll(".chip.locked").length + "," + document.querySelectorAll(".chip.shared").length'), '1,1');
+  assert.equal(await js('document.querySelectorAll("#main .chip.locked").length + "," + document.querySelectorAll("#main .chip.shared").length'), '1,1');
   await look('4-notes');
 
   // Drawn in dark too.
@@ -188,6 +203,14 @@ async function run() {
   nativeTheme.themeSource = 'light';
   await until(async () => !(await dark()), 'light');
 
+  // The notes.
+  await notesWindow({ folder, again, win: () => window, js, T, until, sleep, shows, click, look, asked, faults, phone, answers: (n) => { answer = n; } });
+  await click(T.syncTab);
+  fs.rmSync(path.join(folder, 'Holidays', 'Hostile.md'));
+  const quiet = () => until(async () => (await js('document.getElementById("when").textContent')).startsWith(T.lastSync.split('{')[0]) && !(await text()).includes(T.restore), 'quiet');
+  await until(() => !phone.notesNow()['Holidays/Hostile.md'], 'one deleted');
+  await quiet();
+
   // A question, put back, then allowed.
   fs.rmSync(path.join(folder, 'Holidays'), { recursive: true });
   await shows(T.restore);
@@ -195,6 +218,7 @@ async function run() {
   await look('6-question');
   await click(T.restore);
   await until(() => readTree(folder)['Holidays/Train.md'] === 'Track 9\n', 'put back');
+  await quiet();
   fs.rmSync(path.join(folder, 'Holidays'), { recursive: true });
   await shows(T.restore);
   answer = 1; // cancel
@@ -233,7 +257,7 @@ async function run() {
   const before = phone.notesNow();
   await click(T.remove);
   await shows(T.folderTitle);
-  assert.deepEqual(trashed.sort(), ['Garden', 'Journal', 'Shopping.md']);
+  assert.deepEqual(trashed.sort(), ['Garden', 'Journal', 'Kitchen', 'Shopping.md']);
   assert.deepEqual(phone.notesNow(), before);
   await click(T.signOut);
   await shows(T.signInTitle);

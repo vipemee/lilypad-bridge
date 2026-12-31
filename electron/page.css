@@ -3,7 +3,7 @@
   color-scheme: light dark;
   --bg: #eef3ea; --card: #ffffff; --ink: #223a2c; --soft: #52685a; --line: #d3e0cc;
   --head: #1f4331; --button: #247a4c; --button-ink: #ffffff; --link: #1d6b41;
-  --water: #dceaf3; --water-ink: #24495f; --lily: #dfeed9; --lily-ink: #22563a; --warn: #fdf1d8; --warn-ink: #6a4700; --bad: #b83a2e;
+  --mark: #ffe08a; --mark-ink: #223a2c; --water: #dceaf3; --water-ink: #24495f; --lily: #dfeed9; --lily-ink: #22563a; --warn: #fdf1d8; --warn-ink: #6a4700; --bad: #b83a2e;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -14,12 +14,19 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, "Segoe UI", Ubuntu, sans-serif; }
-header { display: flex; align-items: center; gap: 12px; padding: 14px 24px; background: var(--head); color: #fff; }
+header { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 20px; background: var(--head); color: #fff; }
+header nav { display: flex; gap: 4px; margin-left: 12px; }
+header button { border-color: transparent; color: #fff; padding: 6px 12px; }
+header button[aria-current=page] { background: #fff; color: #1f4331; font-weight: 600; }
+#bar { margin-left: auto; font-size: 13px; }
+#bar.ok::before { content: "✓ "; }
+#bar.asks { background: #fdf1d8; color: #6a4700; font-weight: 600; }
+[hidden] { display: none !important; }
 header img { border-radius: 11px; }
 h1 { margin: 0; font-size: 21px; font-weight: 600; }
 h2 { margin: 0 0 6px; font-size: 18px; }
 h3 { margin: 0 0 4px; font-size: 15px; }
-main { max-width: 680px; margin: 0 auto; padding: 20px 24px 8px; }
+#main { max-width: 680px; margin: 0 auto; padding: 20px 24px 8px; }
 p { margin: 0 0 12px; }
 .soft { color: var(--soft); }
 .small { font-size: 13px; }
