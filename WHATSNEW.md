@@ -1,5 +1,10 @@
 # LilyPad Bridge - what's new
 
+## Next beta
+
+### Improvements
+- A new recipe first asks how many people it is for, and the note says it ("For 4 people"). "Adapt the quantities" on the phone then knows the number. It may stay empty.
+
 ## 0.3.0-beta1 (2026-12-31)
 
 ### New features

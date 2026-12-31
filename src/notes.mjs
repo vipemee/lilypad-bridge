@@ -645,9 +645,9 @@ export class Notes {
   }
 
   /** [words]: its headings, { ingredients, steps }. */
-  createRecipe({ folder, name, items, steps }, words) {
+  createRecipe({ folder, name, items, steps, people }, words) {
     const rel = this.placeNote(folder, name);
-    this.write(rel, null, Buffer.from(recipe(title(rel), words, items, steps), 'utf8'));
+    this.write(rel, null, Buffer.from(recipe(title(rel), words, items, steps, people), 'utf8'));
     this.keepRecipe(null);
     return rel;
   }

@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { clipboard, shell } from 'electron';
-import { ingredientsOf, message, selected, splitLine } from '../src/ingredients.mjs';
+import { ingredientsOf, isPeople, message, selected, splitLine } from '../src/ingredients.mjs';
 import { isExternal, percentDecode } from '../src/links.mjs';
 import { base, fold, isNote } from '../src/names.mjs';
 import { Notes } from '../src/notes.mjs';
@@ -138,8 +138,10 @@ export function notesWindow({ dir, bridge, t, on, sure, tell }) {
   on('noteShow', (rel) => { shell.showItemInFolder(notes.at(rel)); });
   on('recipePropose', (typed) => ({ names: notes.propose(text(typed)) }));
   on('recipeQuantities', (name) => ({ all: notes.quantities(text(name)) }));
-  on('recipeKeep', (form) => notes.keepRecipe(form ? { folder: text(form.folder), name: text(form.name), items: (form.items ?? []).map(item), steps: text(form.steps) } : null));
-  on('recipeSave', (form) => done(notes.createRecipe({ folder: text(form?.folder), name: text(form?.name), items: (form?.items ?? []).map(item).filter((i) => i.name), steps: text(form?.steps) }, { ingredients: t('ingredients'), steps: t('recipe') })));
+  /** "For 4 people", as the note says it. */
+  const forPeople = (typed) => (!typed || !isPeople(typed) ? '' : Number(typed) === 1 ? t('forOne') : t('forPeople', { count: Number(typed) }));
+  on('recipeKeep', (form) => notes.keepRecipe(form ? { folder: text(form.folder), name: text(form.name), people: text(form.people), items: (form.items ?? []).map(item), steps: text(form.steps) } : null));
+  on('recipeSave', (form) => done(notes.createRecipe({ folder: text(form?.folder), name: text(form?.name), items: (form?.items ?? []).map(item).filter((i) => i.name), steps: text(form?.steps), people: forPeople(text(form?.people)) }, { ingredients: t('ingredients'), steps: t('recipe') })));
   on('ingredients', (now, piece) => ({ items: (piece ? selected(text(piece)) : ingredientsOf(text(now))).map(splitLine) }));
   on('ingredientsCopy', (items) => { clipboard.writeText(message((items ?? []).map(item).filter((i) => i.name))); });
   on('licences', () => ({ text: fs.readFileSync(path.join(import.meta.dirname, 'vendor/licences.txt'), 'utf8') }));

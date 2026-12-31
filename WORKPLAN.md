@@ -25,6 +25,8 @@
 - [x] LB-20 New note and folder, rename, move, delete.
 - [x] LB-21 Recipes: new recipe, "Send ingredients".
 - [x] LB-22 End-to-end test in both languages, CI, README, owner tests ed1 and on.
+- [x] LB-27 A new recipe asks for how many people it is, as in LilyPad Notes (its WORKPLAN, section 27) (owner, 2026-12-31).
+- [ ] LB-28 Confirmed by the owner test ed12.
 
 ## P2 — ideas, not decided
 - [ ] LB-12 Signing the Windows file.

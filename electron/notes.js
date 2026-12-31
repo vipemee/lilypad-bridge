@@ -11,7 +11,7 @@ const Notebook = (() => {
   let query = '';
   let note = null; // the one that is open: { id, rel, title, text, fixed, recipe, state, editing }
   let editor = null;
-  let form = null; // the recipe being written: { folder, name, items, steps, second }
+  let form = null; // the recipe being written: { folder, name, people, items, steps, second }
   let parts;
   let starting = false;
 
@@ -475,7 +475,7 @@ const Notebook = (() => {
     const title = t({ note: 'blankNote', recipe: 'recipe', folder: 'addFolder' }[kind]);
     const got = await askName(title, '', where.folder ?? '');
     if (!got) return;
-    if (kind === 'recipe') return startRecipe({ ...got, items: [], steps: '' });
+    if (kind === 'recipe') return startRecipe({ ...got, people: '', items: [], steps: '' });
     const r = await ask(kind === 'folder' ? 'folderNew' : 'noteNew', got.folder, got.name);
     if (r.error) return;
     if (kind === 'folder') choose(r.rel);
@@ -624,10 +624,10 @@ const Notebook = (() => {
 
   async function startRecipe(what) {
     await leave();
-    form = { ...what, items: what.items.length ? what.items : [{ name: '', quantity: '' }], second: false };
+    form = { ...what, people: what.people ?? '', items: what.items.length ? what.items : [{ name: '', quantity: '' }], second: false };
     drawForm();
     drawList();
-    parts.form.querySelector('.ingredient input')?.focus();
+    (form.people || form.items[0].name ? parts.form.querySelector('.ingredient input') : by('f-people'))?.focus();
   }
 
   function ingredientRow(item) {
@@ -668,7 +668,18 @@ const Notebook = (() => {
   function drawForm() {
     show('form');
     const steps = el('textarea', { id: 'f-steps', value: form.steps, placeholder: t('stepsHint'), 'aria-label': t('askSteps'), oninput: (e) => { form.steps = e.target.value; keepForm(); } });
+    const people = el('input', {
+      id: 'f-people', value: form.people, inputMode: 'numeric', maxLength: 3, placeholder: t('peopleNumber'), 'aria-label': t('askPeople'), autocomplete: 'off',
+      oninput: (e) => { form.people = e.target.value.trim(); keepForm(); },
+      onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); parts.form.querySelector('.ingredient input').focus(); } },
+    });
     const turnTo = (second) => {
+      // A recipe may not say for how many it is, but "0" or "a few" is no number. As isPeople.
+      if (second && form.people && !(/^\d{1,3}$/.test(form.people) && Number(form.people) > 0)) {
+        people.focus();
+        say(t('peopleInvalid'));
+        return;
+      }
       form.second = second;
       drawForm();
       (second ? by('f-steps') : parts.form.querySelector('.ingredient input'))?.focus();
@@ -676,6 +687,7 @@ const Notebook = (() => {
     parts.form.replaceChildren(
       el('h2', {}, form.name),
       ...(form.second ? [el('h3', {}, t('askSteps')), steps] : [
+        el('h3', {}, t('askPeople')), el('p.soft.small', {}, t('askPeopleHow')), people,
         el('h3', {}, t('askIngredients')), el('p.soft.small', {}, t('askIngredientsHow')), el('div', { id: 'ingredients' }, ...form.items.map(ingredientRow)),
         el('div.row', {}, button(t('addIngredient'), () => addIngredient().querySelector('input').focus())),
       ]),
@@ -684,7 +696,7 @@ const Notebook = (() => {
   }
 
   async function dropRecipe() {
-    const said = form.steps.trim() || form.items.some((i) => i.name.trim() || i.quantity.trim());
+    const said = form.people || form.steps.trim() || form.items.some((i) => i.name.trim() || i.quantity.trim());
     if (said && !(await dialog(t('leaveRecipe'), [], t('leave'), () => () => true))) return;
     form = null;
     clearTimeout(keeping);

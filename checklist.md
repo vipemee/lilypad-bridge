@@ -16,6 +16,7 @@ After lb1 to lb5 below. Best with a copy of your notes put aside first.
 - [ ] **ed8** New recipe: ingredients and quantities are proposed from your other recipes. "Send ingredients", then paste in FrogTick, Signal or a mail: is copying what you want on a computer?
 - [ ] **ed9** With all your real notes: does the window open fast, and does the search answer at once?
 - [ ] **ed10** The keys at the bottom of the empty window (Ctrl+K, Ctrl+N, Ctrl+E, Ctrl+F, F2), dark mode, and a narrow window.
+- [ ] **ed12** (next beta) New recipe: "Pour combien de personnes ?" comes first. Enter 4 and finish: the note says "Pour 4 personnes", and on the phone "Adapter les quantités" starts from 4.
 - [ ] **ed11** On Linux, if you have one at hand: ed1 to ed3.
 
 ## Try the sync (since 0.2.0-beta1)
