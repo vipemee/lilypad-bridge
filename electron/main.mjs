@@ -3,11 +3,11 @@ import { app, BrowserWindow, Menu, Tray, dialog, ipcMain, nativeImage, safeStora
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { isLoopback } from 'pond-desktop/dav';
 import { qrDataUrl } from 'pond-desktop/qr';
 import { hasKeychain, secretFile } from 'pond-desktop/secrets';
-import { onlyOne, openInBrowser, pageCalls, secureWindow, startWithComputer } from 'pond-desktop/shell';
+import { onlyOne, openInBrowser, pageCalls, pageOf, secureWindow, startWithComputer } from 'pond-desktop/shell';
 import { createTexts } from 'pond-desktop/texts';
 import { Bridge, SERVER } from '../src/bridge.mjs';
 import { catalogues } from './texts.mjs';
@@ -16,7 +16,7 @@ const RELEASES = 'https://github.com/vipemee/lilypad-bridge/releases';
 const HIDDEN = '--hidden'; // started with the computer: only the tray icon
 const here = path.dirname(fileURLToPath(import.meta.url));
 const page = path.join(here, 'index.html');
-const isPage = (address) => address.split('#')[0] === pathToFileURL(page).href;
+const isPage = pageOf(page);
 const icon = path.join(here, 'icon.png');
 
 const words = createTexts(catalogues);
