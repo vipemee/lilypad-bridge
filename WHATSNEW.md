@@ -1,4 +1,15 @@
-# LilyPad Bridge - what's new
+# LilyPad Notes Desktop - what's new
+
+## 0.3.0-beta2 (2026-12-31)
+
+### Improvements
+- LilyPad Bridge is now called LilyPad Notes Desktop. Its page is https://github.com/vipemee/lilypad-notes-desktop; the old address leads there.
+
+### Good to know
+- Quit LilyPad Bridge near the clock before you start the new file. Your sign-in, your folder and the pairing are kept.
+- If it started with the computer, tick that again in the settings.
+- The folder of its settings keeps the old name, and so does the app password in your Murena account if you signed in before.
+- LilyPad Notes on the phone says "Pair LilyPad Bridge…" up to 0.1.0-beta19: it is the same thing.
 
 ## 0.3.0-beta1 (2026-12-31)
 

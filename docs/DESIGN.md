@@ -1,4 +1,4 @@
-# LilyPad Bridge: design
+# LilyPad Notes Desktop: design
 
 Owner request, 2026-12-30: like HopMap Viewer. No installer, a desktop program, signed in to the Murena account, which tells it where the notes are, which folders are shared and which are encrypted; paired with the phone by a QR code scanned in LilyPad Notes; a local folder with all the notes, readable, kept in step both ways. It must be very clear where to find it, what it does and why it is useful.
 
@@ -7,8 +7,8 @@ It replaces the bridge of `lilypad-notes/bridge` (0.1.0-beta13 to beta17), which
 Written before the program, and brought up to date with what was built: see "What differs from the first plan" at the end.
 
 ## Repositories
-- `pond-desktop`: what HopMap Viewer and LilyPad Bridge share. Plain ES modules, no runtime dependency, used at a fixed commit or tag.
-- `lilypad-bridge`: this program, with its own page, releases and version numbers. It starts at 0.2.0-beta1.
+- `pond-desktop`: what HopMap Viewer and LilyPad Notes Desktop share. Plain ES modules, no runtime dependency, used at a fixed commit or tag.
+- `lilypad-notes-desktop`: this program (LilyPad Bridge until 0.3.0-beta1; the old name stays inside, see AGENTS.md), with its own page, releases and version numbers. It starts at 0.2.0-beta1.
 - `hopmap-viewer` uses `pond-desktop` too, without any change for its user.
 
 ### pond-desktop
@@ -70,8 +70,8 @@ The rules of the first bridge stay, with the server in place of the Murena clien
 - What the program writes on the account is limited, by the path policy, to the notes folder and `LilyPad/trash`.
 
 ### Phone
-- From 0.1.0-beta18 on, LilyPad Notes has "Associated device" in its main menu (as HopMap), with "Pair LilyPad Bridge…", which has its own scanner, and "Unpair…". It still opens the link from a camera app, the only way in older versions: the pairing step shows both ways as plainly. The pairing link and message do not change: phones from 0.1.0-beta13 on can pair.
-- The same place, the guided tour, the README and the release notes say what LilyPad Bridge is and where to get it: https://github.com/vipemee/lilypad-bridge/releases
+- From 0.1.0-beta18 on, LilyPad Notes has "Associated device" in its main menu (as HopMap), with "Pair LilyPad Notes Desktop…", which has its own scanner, and "Unpair…". It still opens the link from a camera app, the only way in older versions: the pairing step shows both ways as plainly. The pairing link and message do not change: phones from 0.1.0-beta13 on can pair.
+- The same place, the guided tour, the README and the release notes say what LilyPad Notes Desktop is and where to get it: https://github.com/vipemee/lilypad-notes-desktop/releases
 
 ### Without an installer
 Windows: one portable `.exe`. Linux: one AppImage. Not signed, no update by itself: the program says its version and links to the release page.

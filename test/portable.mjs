@@ -12,7 +12,7 @@ import { readTree } from './world.mjs';
 
 const { version } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../package.json'), 'utf8'));
 const file = path.resolve(process.argv[2]);
-const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'lilypad-bridge-built-')));
+const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'lilypad-notes-desktop-built-')));
 const [folder, userData, appdata] = ['notes', 'userData', 'appdata'].map((n) => path.join(root, n));
 for (const d of [folder, appdata, path.join(userData, 'sync')]) fs.mkdirSync(d, { recursive: true });
 // The folder is given so, as the system's dialog cannot be answered from here.

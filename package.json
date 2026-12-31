@@ -1,12 +1,12 @@
 {
-  "name": "lilypad-bridge",
+  "name": "lilypad-notes-desktop",
   "productName": "LilyPad Bridge",
-  "version": "0.3.0-beta1",
+  "version": "0.3.0-beta2",
   "description": "Your LilyPad notes on your computer: a local folder with all of them, the encrypted ones readable, kept in step both ways with your Murena account.",
-  "homepage": "https://github.com/vipemee/lilypad-bridge",
+  "homepage": "https://github.com/vipemee/lilypad-notes-desktop",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vipemee/lilypad-bridge.git"
+    "url": "git+https://github.com/vipemee/lilypad-notes-desktop.git"
   },
   "license": "AGPL-3.0-only",
   "private": true,
@@ -44,7 +44,7 @@
   },
   "build": {
     "appId": "io.github.vipemee.lilypad.bridge",
-    "productName": "LilyPad Bridge",
+    "productName": "LilyPad Notes Desktop",
     "files": [
       "electron/",
       "src/",
@@ -53,7 +53,7 @@
     "directories": {
       "output": "release"
     },
-    "artifactName": "LilyPad-Bridge-${version}-${os}-${arch}.${ext}",
+    "artifactName": "LilyPad-Notes-Desktop-${version}-${os}-${arch}.${ext}",
     "win": {
       "target": [
         "portable"

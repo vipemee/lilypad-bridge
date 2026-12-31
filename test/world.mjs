@@ -10,7 +10,7 @@ import { Sync } from '../src/sync.mjs';
 import { Phone } from './phone.mjs';
 
 export const temp = (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lilypad-bridge-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lilypad-notes-desktop-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }));
   return dir;
 };
