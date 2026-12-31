@@ -1,15 +1,15 @@
-# LilyPad Bridge
+# LilyPad Notes Desktop
 
 Read and write your notes of [LilyPad Notes](https://github.com/vipemee/lilypad-notes) on your computer, encrypted ones included. They are in a folder of your computer, kept in step both ways.
 
-<img src="docs/images/window.png" alt="LilyPad Bridge: the folders, one shared, one encrypted, the list of notes, and a note being read" width="760">
+<img src="docs/images/window.png" alt="LilyPad Notes Desktop: the folders, one shared, one encrypted, the list of notes, and a note being read" width="760">
 
 > **First beta.** It was tested with a simulated Murena account and a simulated phone, not yet with real ones. Keep a copy of your notes elsewhere for now.
 
 ## Why use it
 
 - **Write on a real keyboard**, here or with Obsidian, VSCodium or any other editor: the notes are plain text files, and the changes go to your phone.
-- **Read your encrypted folders on the computer.** On the server they are unreadable, so the Murena website and the Murena program only show scrambled files. LilyPad Bridge gets the keys from your phone.
+- **Read your encrypted folders on the computer.** On the server they are unreadable, so the Murena website and the Murena program only show scrambled files. LilyPad Notes Desktop gets the keys from your phone.
 - **Keep a copy of all your notes**, readable without a network.
 - **Nothing else to set up:** it talks to your Murena account by itself, without the Murena desktop program.
 
@@ -17,22 +17,24 @@ Read and write your notes of [LilyPad Notes](https://github.com/vipemee/lilypad-
 
 ## Download
 
-From the [releases page](https://github.com/vipemee/lilypad-bridge/releases), under *Assets*:
+From the [releases page](https://github.com/vipemee/lilypad-notes-desktop/releases), under *Assets*:
 
 | Your computer | File | The first time |
 |---|---|---|
-| Windows 10 or 11 (64 bits) | `LilyPad-Bridge-…-win-x64.exe` | Double-click. Windows may say that it does not know the program, as it is not signed: *More info*, then *Run anyway*. |
-| Linux (64 bits) | `LilyPad-Bridge-…-linux-x86_64.AppImage` | Make it executable (`chmod +x LilyPad-Bridge-*.AppImage`), then start it. It needs a keyring, such as GNOME Keyring or KWallet. |
+| Windows 10 or 11 (64 bits) | `LilyPad-Notes-Desktop-…-win-x64.exe` | Double-click. Windows may say that it does not know the program, as it is not signed: *More info*, then *Run anyway*. |
+| Linux (64 bits) | `LilyPad-Notes-Desktop-…-linux-x86_64.AppImage` | Make it executable (`chmod +x LilyPad-Notes-Desktop-*.AppImage`), then start it. It needs a keyring, such as GNOME Keyring or KWallet. |
 
 There is nothing to install: the file is the program. Put it where it can stay, for instance next to your documents. There is no version for macOS.
+
+**You had LilyPad Bridge 0.2.0 or 0.3.0?** It is this program under its former name. Quit it with its icon near the clock, start the new file, and delete the old one: your sign-in, your folder and the pairing are kept. If it started with the computer, tick that again in *Settings*.
 
 **You had the bridge that came with LilyPad Notes (0.1.0)?** Quit it with its icon near the clock and uninstall it first. The pairing with your phone is kept; you sign in and choose a new folder. The old readable copy stays where it is, and you can delete it once your notes are in the new folder.
 
 ## First use
 
-1. **Sign in.** Your browser opens on Murena's page. LilyPad Bridge never sees your password: it gets one of its own, which you can take back in the security settings of your account.
+1. **Sign in.** Your browser opens on Murena's page. LilyPad Notes Desktop never sees your password: it gets one of its own, which you can take back in the security settings of your account.
 2. **Choose an empty folder.** Your notes come into it. It must not be in a folder that the Murena or Nextcloud program syncs.
-3. **Pair your phone**, only if you have encrypted folders. In LilyPad Notes, open the menu, *Associated device*, *Pair LilyPad Bridge…*, and scan the QR code. Check that both show the same number, then confirm on the phone.
+3. **Pair your phone**, only if you have encrypted folders. In LilyPad Notes, open the menu, *Associated device*, *Pair LilyPad Notes Desktop…* (*Pair LilyPad Bridge…* in older versions), and scan the QR code. Check that both show the same number, then confirm on the phone.
 
    **Nothing of that name in the menu?** Your LilyPad Notes is older than 0.1.0-beta18: scan the code with the phone's camera app and open the link.
 
@@ -81,7 +83,7 @@ It does not update by itself. *Look for a newer version*, at the bottom of the w
 
 1. In *Settings*: *Remove the local copy* if you do not want to keep the notes on this computer, *Start with the computer* off, then *Sign out*.
 2. On the phone, in the menu of LilyPad Notes: *Associated device*, *Unpair…*.
-3. Quit it and delete the file. Its settings are in `%APPDATA%\LilyPad Bridge` (Windows) or `~/.config/LilyPad Bridge` (Linux).
+3. Quit it and delete the file. Its settings are in `%APPDATA%\LilyPad Bridge` (Windows) or `~/.config/LilyPad Bridge` (Linux), under the former name of the program.
 
 Nothing is deleted on your account.
 
@@ -97,7 +99,7 @@ Nothing is deleted on your account.
 | A note is not synced because of its name | Windows does not allow `< > : " / \ | ? *` in names, nor two names that differ only in capital letters. The rule is the same on Linux. Rename it on the phone. |
 | The program does not open (Linux) | Some systems need `libfuse2` for AppImages, or start it with `--appimage-extract-and-run`. |
 
-Something else: [open an issue](https://github.com/vipemee/lilypad-bridge/issues), without the text or names of your notes.
+Something else: [open an issue](https://github.com/vipemee/lilypad-notes-desktop/issues), without the text or names of your notes.
 
 ## For developers
 

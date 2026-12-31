@@ -1,4 +1,4 @@
-# AGENTS.md — LilyPad Bridge
+# AGENTS.md — LilyPad Notes Desktop
 
 ## Project conventions
 
@@ -11,7 +11,7 @@
 - The page keeps its policy without exception. Notes are not trusted: they are drawn in the frame of `electron/reader/` only. `reader.js` and `reader.css` there are LilyPad Notes' files, copied: change them in LilyPad Notes, then copy them. The rules in `src/note-text.mjs`, `links.mjs`, `search.mjs` and `ingredients.mjs` are the phone's too.
 - A new library must have a licence compatible with AGPL-3.0, an exact version, and goes through `scripts/bundle.mjs`; nothing is loaded from the network. `npm audit --omit=dev` does not look at the bundled ones: run `npm audit` too.
 - No name, path, text of a note, login or secret in a log or an error. The page may show folder names, and the names it could not sync.
-- `appId` and `productName` stay: the pairing of the first bridge is found by them.
+- The program was called LilyPad Bridge until 0.3.0-beta1. The old name stays where something is found by it: `appId`; the `productName` at the top of `package.json` (the folder of the settings, the key in the keyring; the name shown is the one under `build`); the start entry of Windows; "lilypad bridge" in the pairing format.
 - Texts are in `electron/texts.mjs`, in English and French, in plain words. The phone's buttons are named exactly as in LilyPad Notes.
 - `pond-desktop` is used at a fixed commit. `package-lock.json` shows `git+ssh://` for it; npm fetches it by HTTPS all the same.
 - Tests: `npm test`, `npm run test:e2e`, `npm run test:built -- release/<file>`. They use this computer only and their own temporary folders; never a real account, nor the real program folder. The pictures of the README come from `E2E_SHOT_DIR=<folder> npm run test:e2e`.

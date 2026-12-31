@@ -36,4 +36,4 @@ jobs:
             awk -v v="## ${GITHUB_REF_NAME#v}" 'index($0, "## ") == 1 { on = index($0, v " ") == 1 || $0 == v; next } on' WHATSNEW.md
           } > notes.md
           (cd files && sha256sum * > ../SHA256SUMS.txt)
-          gh release create "$GITHUB_REF_NAME" --prerelease --verify-tag --title "LilyPad Bridge ${GITHUB_REF_NAME#v}" --notes-file notes.md files/* SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --prerelease --verify-tag --title "LilyPad Notes Desktop ${GITHUB_REF_NAME#v}" --notes-file notes.md files/* SHA256SUMS.txt
