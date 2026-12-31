@@ -3,6 +3,7 @@
 ## 0.3.0-beta2 (2026-12-31)
 
 ### Improvements
+- A new recipe first asks how many people it is for, and the note says it ("For 4 people"). "Adapt the quantities" on the phone then knows the number. It may stay empty.
 - LilyPad Bridge is now called LilyPad Notes Desktop. Its page is https://github.com/vipemee/lilypad-notes-desktop; the old address leads there.
 
 ### Good to know

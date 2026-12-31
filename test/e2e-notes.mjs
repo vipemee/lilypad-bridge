@@ -301,6 +301,11 @@ export async function notesWindow({ folder, win, again, js, T, until, sleep, sho
   await put('#f-name', 'Flat bread');
   await submit();
   await until(() => q('!!one(".ingredient input")'), 'the ingredients');
+  assert.equal(await q('document.activeElement.id'), 'f-people', 'for how many comes first');
+  await put('#f-people', '0');
+  await click(T.tourNext);
+  assert.equal(await q('!!one("#f-steps")'), false, 'nobody is no number of people');
+  await put('#f-people', '4');
   const inputs = (n, i) => `.ingredient:nth-child(${n}) .combo:nth-child(${i}) input`;
   await q(`one('${inputs(1, 1)}').focus()`);
   await win().webContents.insertText('fl');
@@ -319,12 +324,13 @@ export async function notesWindow({ folder, win, again, js, T, until, sleep, sho
   await again();
   await click(T.goOn);
   assert.equal(await q(`one('${inputs(2, 1)}').value`), 'salt');
+  assert.equal(await q('one("#f-people").value'), '4');
   await click(T.tourNext);
   await put('#f-steps', 'Knead, rest, bake.');
   await shot('12-recipe-steps');
   await q('one("#recipe-save").click()');
   await seen('Knead, rest, bake.');
-  assert.match(read('Kitchen/Flat bread.md'), new RegExp(`^## ${T.ingredients}\\n\\n- flour : 250 g\\n- salt\\n\\n## ${T.recipe}\\n\\nKnead, rest, bake\\.`, 'm'));
+  assert.match(read('Kitchen/Flat bread.md'), new RegExp(`^${T.forPeople.replace('{count}', '4')}\\n\\n## ${T.ingredients}\\n\\n- flour : 250 g\\n- salt\\n\\n## ${T.recipe}\\n\\nKnead, rest, bake\\.`, 'm'));
   const { writeText } = clipboard;
   let copied = null;
   clipboard.writeText = (said_) => { copied = said_; };

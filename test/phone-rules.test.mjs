@@ -2,7 +2,7 @@
 // IngredientsTest.kt of LilyPad Notes. A case is added in both.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ingredientsOf, isRecipe, known, message, propose, quantities, recipe, selected, splitLine } from '../src/ingredients.mjs';
+import { ingredientsOf, isPeople, isRecipe, known, message, propose, quantities, recipe, selected, splitLine } from '../src/ingredients.mjs';
 import { candidates, clean, free, rebase, relative, resolve, title, wiki, within } from '../src/links.mjs';
 import { Editable, decode, excerpt, parseNote, plain, tick } from '../src/note-text.mjs';
 import { SearchIndex, byTitle, close, distance, extract, foldText, sorted, terms, words } from '../src/search.mjs';
@@ -207,6 +207,13 @@ test('a recipe is written and read back with its quantities', () => {
   const read = ingredientsOf(note).map(splitLine);
   assert.deepEqual(read, [item('Farine', '250 g'), item('Sel'), item('Pâte - la meilleure', 'un peu'), item('2 grosses tomates', '1 kg')]);
   assert.equal(message(read.slice(0, 2)), '- Farine × 250 g\n- Sel');
+});
+
+test('a recipe says for how many it is, never as an ingredient', () => {
+  assert.equal(recipe('Crêpes', FR, [item('Sel')], 'Cuire.', 'Pour 4 personnes'), '# Crêpes\n\nPour 4 personnes\n\n## Ingrédients\n\n- Sel\n\n## Recette\n\nCuire.\n');
+  assert.deepEqual(ingredientsOf(recipe('Crêpes', FR, [], '', 'Pour 4 personnes')), []);
+  for (const good of ['', '1', '12', '999', '04']) assert.equal(isPeople(good), true, good);
+  for (const bad of ['0', '000', '1000', '-1', '2,5', 'x', ' ']) assert.equal(isPeople(bad), false, bad);
 });
 
 test('quantities are taken apart, as recipes are written by hand', () => {

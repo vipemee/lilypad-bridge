@@ -137,10 +137,16 @@ export function writeLine(item) {
 /** As a Markdown list, which list apps read line by line; the quantity is set apart as FrogTick reads it. */
 export const message = (items) => items.map((i) => (i.quantity ? `- ${i.name} × ${i.quantity}` : `- ${i.name}`)).join('\n');
 
-/** A title, the ingredients as a list, then the recipe itself. [words]: the headings, { ingredients, steps }. */
-export function recipe(title, words, items, steps) {
+/** For how many a recipe can be: a number from 1 to 999, or '' when it does not say. */
+export const isPeople = (typed) => typed === '' || (/^\d{1,3}$/.test(typed) && Number(typed) > 0);
+
+/**
+ * A title, the ingredients as a list, then the recipe itself. [words]: the headings, { ingredients, steps }. [people]:
+ * "For 4 people", as the phone reads it; above the heading, where it is never taken for an ingredient.
+ */
+export function recipe(title, words, items, steps, people = '') {
   const list = items.map(writeLine).filter(Boolean).map((l) => `- ${l}\n`).join('');
-  return `# ${title}\n\n## ${words.ingredients}\n\n${list}\n## ${words.steps}\n\n${steps.trim() ? `${steps.trim()}\n` : ''}`;
+  return `# ${title}\n\n${people && `${people}\n\n`}## ${words.ingredients}\n\n${list}\n## ${words.steps}\n\n${steps.trim() ? `${steps.trim()}\n` : ''}`;
 }
 
 // ── proposals ──────────────────────────────────────────────────────────────

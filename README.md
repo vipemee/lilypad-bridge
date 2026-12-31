@@ -47,7 +47,7 @@ Then write, under *Notes*. What you write is sent within seconds; what is writte
 - **Find a note** by its folder or with the search, which forgives small typing mistakes.
 - **Read it** as on the phone: tables, tick boxes, pictures, formulas, diagrams, outline.
 - **Edit** shows its Markdown text, with buttons for the usual marks. It is saved by itself.
-- **Recipes**: a note with an "Ingredients" heading. *New*, *Recipe* asks the ingredients, proposed from your other recipes, then the steps. *Send ingredients*, in the menu of a recipe, copies those you tick, to be pasted in a list app or a message.
+- **Recipes**: a note with an "Ingredients" heading. *New*, *Recipe* asks for how many people it is and the ingredients, proposed from your other recipes, then the steps. *Send ingredients*, in the menu of a recipe, copies those you tick, to be pasted in a list app or a message.
 - **Another editor at the same time** is no problem: if a note changes while you write in it, both changes are kept.
 - Keys: Ctrl+K search, Ctrl+N new note, Ctrl+E edit or read, Ctrl+F find in the note, F2 rename, Ctrl+S save now.
 
