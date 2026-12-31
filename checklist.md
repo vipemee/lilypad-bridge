@@ -1,6 +1,8 @@
 # Checklist — tasks for the owner
 
-## Try the notes window (0.3.0-beta1, not released yet)
+## Try the notes window (0.3.0-beta1)
+
+From the [release page](https://github.com/vipemee/lilypad-bridge/releases/tag/v0.3.0-beta1).
 
 After lb1 to lb5 below. Best with a copy of your notes put aside first.
 
@@ -16,9 +18,9 @@ After lb1 to lb5 below. Best with a copy of your notes put aside first.
 - [ ] **ed10** The keys at the bottom of the empty window (Ctrl+K, Ctrl+N, Ctrl+E, Ctrl+F, F2), dark mode, and a narrow window.
 - [ ] **ed11** On Linux, if you have one at hand: ed1 to ed3.
 
-## Try 0.2.0-beta1
+## Try the sync (since 0.2.0-beta1)
 
-From the [release page](https://github.com/vipemee/lilypad-bridge/releases/tag/v0.2.0-beta1). Best with a copy of your notes put aside first.
+With the newest version; what lb1 to lb12 did with 0.2.0-beta1 need not be done again. The sync and the settings are now under "Sync and settings". Best with a copy of your notes put aside first.
 
 - [ ] **lb1** Quit and uninstall the old LilyPad Bridge, start the new file. First screen: is it clear what it does and why? (If the old one still runs, a message says to quit it.)
 - [ ] **lb2** "Sign in with the browser": Murena's page opens, and the program goes on by itself after you agree. In your account's security settings there is a new entry "LilyPad Bridge".

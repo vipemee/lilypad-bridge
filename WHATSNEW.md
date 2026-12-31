@@ -1,6 +1,6 @@
 # LilyPad Bridge - what's new
 
-## 0.3.0-beta1 (not released yet)
+## 0.3.0-beta1 (2026-12-31)
 
 ### New features
 - Your notes in the window: folders, list, search, and the read view of LilyPad Notes, with tables, tick boxes, pictures, formulas, diagrams and outline.
@@ -8,6 +8,9 @@
 - New note, new folder, rename, move, delete. What is deleted goes to this computer's trash.
 - Recipes: a new recipe asks the ingredients and quantities, proposed from the other recipes, then the steps. "Send ingredients" copies them, to be pasted in a list app or a message.
 - The folder stays an ordinary one: Obsidian or any other editor can be used at the same time.
+
+### Fixes
+- The number of notes of each folder is the one that LilyPad Notes shows. Pictures and other files were counted as notes; they are now told apart, as "2 other files".
 
 ### Good to know
 - The sync, the pairing and the settings are under "Sync and settings"; the state of the sync is always at the top.

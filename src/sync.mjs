@@ -9,7 +9,7 @@ import { writeSafely } from 'pond-desktop/files';
 import { EXTENSION, FolderKey, MARKER, NameTooLong, readMarker, unb64u } from './format.mjs';
 import { Local, NotNow } from './local.mjs';
 import { merge } from './merge.mjs';
-import { conflictName, fold, ignored, isConflict, isText, join, parent, sha, unusable } from './names.mjs';
+import { conflictName, fold, ignored, isConflict, isNote, isText, join, parent, sha, unusable } from './names.mjs';
 import { syncPolicy } from './policy.mjs';
 import { Remote } from './remote.mjs';
 
@@ -475,7 +475,9 @@ export class Sync {
     }
     // Gone or empty as a whole, on one side.
     u.whole = !!u.id && known > 0 && ((there.length > 0 && !u.local.files.size) || (here.length > 0 && !u.server.files.size));
-    r.files = Math.max(u.server.files.size, u.local.files.size);
+    const most = (what) => Math.max(...[u.server, u.local].map((side) => [...side.files.keys()].filter(what).length));
+    r.notes = most(isNote);
+    r.others = most((rel) => !isNote(rel));
   }
 
   /** Marks the folders whose deletions the user is to be asked about. */

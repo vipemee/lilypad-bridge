@@ -1,7 +1,7 @@
 {
   "name": "lilypad-bridge",
   "productName": "LilyPad Bridge",
-  "version": "0.2.0-beta1",
+  "version": "0.3.0-beta1",
   "description": "Your LilyPad notes on your computer: a local folder with all of them, the encrypted ones readable, kept in step both ways with your Murena account.",
   "homepage": "https://github.com/vipemee/lilypad-bridge",
   "repository": {
