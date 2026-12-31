@@ -56,7 +56,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y xvfb gnome-keyring libsecret-1-0 dbus-x11
-          dbus-run-session -- bash -c 'echo "" | gnome-keyring-daemon --unlock --components=secrets >/dev/null; xvfb-run -a npm run test:e2e && xvfb-run -a npm run test:built -- release/*.AppImage'
+          dbus-run-session -- bash -c 'echo "" | gnome-keyring-daemon --unlock --components=secrets >/dev/null; xvfb-run -a npx electron --no-sandbox --password-store=gnome-libsecret test/e2e.mjs && xvfb-run -a npm run test:built -- release/*.AppImage'
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ runner.os }}
