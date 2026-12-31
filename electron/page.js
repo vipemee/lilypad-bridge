@@ -144,9 +144,15 @@ function lines(f) {
   return out;
 }
 
+/** "4 notes · 2 other files" */
+const counts = ({ notes, others }) => [
+  notes === 1 ? t('notes1') : t('notes', { n: notes }),
+  others && (others === 1 ? t('others1') : t('others', { n: others })),
+].filter(Boolean).join(' · ');
+
 const folderRow = (f) => el('li', {}, el('span.folder', {}, sign('folder')),
   el('div.top', {}, el('span.name', {}, f.id ? f.name : t('loose')), f.shared && sign('shared', t('shared')), f.encrypted && sign('locked', t('encrypted')),
-    f.files ? el('span.soft.small', {}, f.files === 1 ? t('notes1') : t('notes', { n: f.files })) : null),
+    f.notes || f.others ? el('span.soft.small', {}, counts(f)) : null),
   el('div.rest', {}, ...lines(f)));
 
 function stoppedNote() {

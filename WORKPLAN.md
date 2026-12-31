@@ -13,6 +13,7 @@
 - [ ] LB-14 An encrypted folder deleted, then remade as a plain one of the same name, stays "Stopped to be safe": ask whether it is a new folder.
 
 ## P1 — next
+- [x] LB-15 The notes of a folder are counted as in LilyPad Notes, other files apart (owner, 2026-12-31).
 - [x] LB-9 LilyPad Notes 0.1.0-beta18: "Associated device" in the main menu, with "Pair LilyPad Bridge…" and "Unpair…"; its README and tour say where this program is (in lilypad-notes).
 - [x] LB-10 lilypad-notes: take out `bridge/` once this version is out.
 

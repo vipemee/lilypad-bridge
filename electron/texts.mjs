@@ -63,6 +63,8 @@ export const catalogues = {
     encrypted: 'Encrypted',
     notes: '{n} notes',
     notes1: '1 note',
+    others: '{n} other files',
+    others1: '1 other file',
 
     ok: 'Up to date',
     waiting: '{n} waiting: tried again at the next sync',
@@ -209,6 +211,8 @@ export const catalogues = {
     encrypted: 'Chiffré',
     notes: '{n} notes',
     notes1: '1 note',
+    others: '{n} autres fichiers',
+    others1: '1 autre fichier',
 
     ok: 'À jour',
     waiting: '{n} en attente : nouvel essai à la prochaine synchronisation',

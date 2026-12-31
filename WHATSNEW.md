@@ -1,5 +1,10 @@
 # LilyPad Bridge - what's new
 
+## 0.2.0-beta2 (not released yet)
+
+### Fixes
+- The number of notes of each folder is the one that LilyPad Notes shows. Pictures and other files were counted as notes; they are now told apart, as "2 other files".
+
 ## 0.2.0-beta1 (2026-12-31)
 
 The first version as a program of its own. Until now it came with LilyPad Notes (0.1.0), copied encrypted folders only and needed the Murena desktop program.
