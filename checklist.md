@@ -13,7 +13,7 @@ Best with a test account, or with a copy of your notes put aside first: it was n
 - [ ] **lb2** "Sign in with the browser": Murena's page opens, and the program goes on by itself after you agree. In your account's security settings there is a new entry "LilyPad Bridge".
 - [ ] **lb3** Choose a folder inside the one that the Murena program syncs: refused. Then "Use this folder": your notes that are not encrypted come.
 - [ ] **lb4** Encrypted folders are listed with a lock and "pair your phone", or are read at once if the old bridge was paired. No file with a scrambled name is in the folder.
-- [ ] **lb5** Pair the phone (if not paired yet): same number on both, then the encrypted folders become readable.
+- [ ] **lb5** Pair the phone (if not paired yet), from the menu of LilyPad Notes, "Associated device", "Pair LilyPad Bridge…", or with the phone's camera app if your version is older than 0.1.0-beta18: same number on both, then the encrypted folders become readable.
 - [ ] **lb6** Change a note of a plain, a shared and an encrypted folder on the computer, then others on the phone: all arrive. On Murena's website the encrypted one is still scrambled.
 - [ ] **lb7** The shared folder has the sign "Shared"; the change reaches the other member after your phone has synced.
 - [ ] **lb8** Change the same line of a note on both sides, the phone in airplane mode, then switch it off: both versions are kept.

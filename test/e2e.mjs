@@ -157,6 +157,7 @@ async function run() {
   // 3. The phone, with the pairing of the first bridge.
   await click(T.phonePair);
   await shows(T.phone1);
+  await shows(T.phone1Older);
   const code = (await import('../src/format.mjs')).code(first);
   await shows(`${code.slice(0, 3)} ${code.slice(3)}`);
   assert.equal(await js('document.querySelector(".pair img").naturalWidth > 50'), true);

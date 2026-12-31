@@ -70,7 +70,7 @@ The rules of the first bridge stay, with the server in place of the Murena clien
 - What the program writes on the account is limited, by the path policy, to the notes folder and `LilyPad/trash`.
 
 ### Phone
-- LilyPad Notes gets "Scan the QR code" under Settings, Computers, with its own scanner (as HopMap), and still opens the link from a camera app. The pairing link and message do not change: phones from 0.1.0-beta13 on can pair.
+- From 0.1.0-beta18 on, LilyPad Notes has "Associated device" in its main menu (as HopMap), with "Pair LilyPad Bridge…", which has its own scanner, and "Unpair…". It still opens the link from a camera app, the only way in older versions: the pairing step shows both ways as plainly. The pairing link and message do not change: phones from 0.1.0-beta13 on can pair.
 - The same place, the guided tour, the README and the release notes say what LilyPad Bridge is and where to get it: https://github.com/vipemee/lilypad-bridge/releases
 
 ### Without an installer

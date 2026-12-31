@@ -32,7 +32,9 @@ There is nothing to install: the file is the program. Put it where it can stay, 
 
 1. **Sign in.** Your browser opens on Murena's page. LilyPad Bridge never sees your password: it gets one of its own, which you can take back in the security settings of your account.
 2. **Choose an empty folder.** Your notes come into it. It must not be in a folder that the Murena or Nextcloud program syncs.
-3. **Pair your phone**, only if you have encrypted folders. In LilyPad Notes, open *Settings*, *Computers*, *Scan the QR code*. If your app has no such button, scan the code with the phone's camera app and open the link. Check that both show the same number, then confirm on the phone.
+3. **Pair your phone**, only if you have encrypted folders. In LilyPad Notes, open the menu, *Associated device*, *Pair LilyPad Bridge…*, and scan the QR code. Check that both show the same number, then confirm on the phone.
+
+   **Nothing of that name in the menu?** Your LilyPad Notes is older than 0.1.0-beta18: scan the code with the phone's camera app and open the link.
 
 <img src="docs/images/phone.png" alt="Step 3: the QR code to scan with LilyPad Notes, and the number to compare" width="480">
 
@@ -62,7 +64,7 @@ It does not update by itself. *Look for a newer version*, at the bottom of the w
 ## Removing it
 
 1. In *Settings*: *Remove the local copy* if you do not want to keep the notes on this computer, *Start with the computer* off, then *Sign out*.
-2. On the phone, under *Settings*, *Computers*, remove this computer.
+2. On the phone, in the menu of LilyPad Notes: *Associated device*, *Unpair…*.
 3. Quit it and delete the file. Its settings are in `%APPDATA%\LilyPad Bridge` (Windows) or `~/.config/LilyPad Bridge` (Linux).
 
 Nothing is deleted on your account.

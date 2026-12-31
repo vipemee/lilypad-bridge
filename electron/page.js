@@ -109,7 +109,7 @@ function pairCard() {
   return el('section.card', {}, ...(state.needsPhone ? heading(3, t('phoneTitle')) : [el('h2', {}, t('phoneTitle'))]),
     state.needsPhone && el('p', {}, t('phoneNeed')),
     el('div.pair', {}, el('img', { src: ui.pairing.qr, alt: t('qrAlt') }),
-      el('ol', {}, el('li', {}, t('phone1'), el('p.soft.small', {}, t('phone1Older'))), el('li', {}, t('phone2'), el('span.code', {}, `${ui.pairing.code.slice(0, 3)} ${ui.pairing.code.slice(3)}`)), el('li', {}, t('phone3')))),
+      el('ol', {}, el('li', {}, t('phone1'), el('p.other', {}, t('phone1Older'))), el('li', {}, t('phone2'), el('span.code', {}, `${ui.pairing.code.slice(0, 3)} ${ui.pairing.code.slice(3)}`)), el('li', {}, t('phone3')))),
     el('div.row', {}, el('span.soft.grow', { role: 'status' }, t('phoneWait')), button(t('phoneLater'), () => { ui.later = true; endPairing(); })));
 }
 

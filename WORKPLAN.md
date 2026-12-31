@@ -11,7 +11,7 @@
 - [ ] LB-8 Owner tests lb1 to lb12 ([checklist.md](checklist.md)), then the tag `v0.2.0-beta1`.
 
 ## P1 — next
-- [ ] LB-9 LilyPad Notes: "Scan the QR code" in Settings, Computers; its README and tour say where this program is (in lilypad-notes).
+- [ ] LB-9 LilyPad Notes 0.1.0-beta18: "Associated device" in the main menu, with "Pair LilyPad Bridge…" and "Unpair…"; its README and tour say where this program is (in lilypad-notes).
 - [ ] LB-10 lilypad-notes: take out `bridge/` once this version is out.
 
 ## P2 — ideas, not decided
