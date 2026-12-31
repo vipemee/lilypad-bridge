@@ -90,7 +90,7 @@ export async function notesWindow({ folder, win, again, js, T, until, sleep, sho
   };
   // The frame of the read view: its page cannot be reached from the window's.
   const frame = (code) => win().webContents.mainFrame.frames[0].executeJavaScript(`(() => { const one = (x) => document.querySelector(x); const all = (x) => [...document.querySelectorAll(x)]; return ${code}; })()`);
-  const seen = (text) => until(async () => (await frame('document.body.innerText')).includes(text), `read: ${text}`);
+  const seen = (text) => until(async () => (await frame('document.body?.innerText ?? ""')).includes(text), `read: ${text}`);
   const editor = (code) => q(`(() => { const e = one('#editor').shadowRoot.querySelector('.cm-content'); return ${code}; })()`);
   const typed = async (text) => {
     await editor('e.focus()');
@@ -111,7 +111,6 @@ export async function notesWindow({ folder, win, again, js, T, until, sleep, sho
   write('Garden/Planting plan.md', PLAN);
   fs.mkdirSync(file('Garden/resources'), { recursive: true });
   fs.writeFileSync(file('Garden/resources/frog.png'), nativeImage.createFromPath(path.join(import.meta.dirname, '../electron/icon.png')).resize({ width: 96 }).toPNG());
-  write('Holidays/Hostile.md', HOSTILE);
   write('.obsidian/app.md', 'not a note');
   await click(T.notesTab);
   await until(async () => (await titles()).includes('Planting plan'), 'the list');
@@ -161,6 +160,7 @@ export async function notesWindow({ folder, win, again, js, T, until, sleep, sho
   await seen('Prune in spring.');
 
   // ── a note that means harm ──
+  write('Holidays/Hostile.md', HOSTILE);
   await card('Hostile');
   await seen('a box');
   asked.length = 0;
@@ -240,6 +240,7 @@ export async function notesWindow({ folder, win, again, js, T, until, sleep, sho
   await put('#f-name', 'Tall fern');
   await submit();
   await until(() => read('Garden/Tall fern.md') === 'Likes [shade](Tomatoes.md).' && read('Garden/Fern.md') === null, 'renamed');
+  await until(async () => (await text('.note-bar h2')) === 'Tall fern', 'its new name');
   // Into a shared folder: asked first.
   asked.length = 0;
   answers(1);

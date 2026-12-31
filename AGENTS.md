@@ -3,10 +3,13 @@
 ## Project conventions
 
 - Read [docs/DESIGN.md](docs/DESIGN.md) first; change it when the program differs from it.
-- **`src/` imports nothing of Electron and knows nothing of the window or the tray.** Sync, encryption, pairing and folder access are there and run with Node alone; `electron/` only shows `Bridge.state()` and calls its methods. A test checks the imports. Do not add anything to `src/` for a window that does not exist yet.
+- **`src/` imports nothing of Electron and knows nothing of the window or the tray.** Sync, encryption, pairing and folder access are there and run with Node alone; `electron/` only shows `Bridge.state()` and calls its methods. A test checks the imports.
 - Two rules come before all others: notes are never lost, and notes of an encrypted folder are never readable on the server. What cannot be read, listed or understood is left alone, never taken for a deletion. Each rule has a test: a change of a rule changes its test.
 - What may be written on the account is in `src/policy.mjs`, asked by the WebDAV client. Do not widen it for convenience.
 - The format of encrypted folders and the pairing message belong to LilyPad Notes (`docs/LOCKED.md`, `test/vectors.json`, `test/phone.json`): never change them here alone.
+- The notes window writes in the local folder only and never touches the sync or the account. A file is replaced only when it is still what the change was made on; a path from the page goes through `Notes.at()`. Both have tests.
+- The page keeps its policy without exception. Notes are not trusted: they are drawn in the frame of `electron/reader/` only. `reader.js` and `reader.css` there are LilyPad Notes' files, copied: change them in LilyPad Notes, then copy them. The rules in `src/note-text.mjs`, `links.mjs`, `search.mjs` and `ingredients.mjs` are the phone's too.
+- A new library must have a licence compatible with AGPL-3.0, an exact version, and goes through `scripts/bundle.mjs`; nothing is loaded from the network. `npm audit --omit=dev` does not look at the bundled ones: run `npm audit` too.
 - No name, path, text of a note, login or secret in a log or an error. The page may show folder names, and the names it could not sync.
 - `appId` and `productName` stay: the pairing of the first bridge is found by them.
 - Texts are in `electron/texts.mjs`, in English and French, in plain words. The phone's buttons are named exactly as in LilyPad Notes.

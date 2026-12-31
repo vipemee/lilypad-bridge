@@ -29,7 +29,7 @@ async function until(what, told, ms = 120_000) {
 
 const cloud = await fakeCloud();
 const phone = new Phone(cloud);
-phone.write('Garden/Roses.md', 'Prune in winter.\n');
+phone.write('Garden/Roses.md', '# Roses\n\nPrune in winter.\n');
 phone.write('Journal/Monday.md', 'A secret day.\n');
 phone.lock('Journal');
 
@@ -70,11 +70,17 @@ try {
   assert.equal(await js(`window.bridge.signInWith(${JSON.stringify({ server: cloud.url, login: cloud.account.login, password: cloud.account.password })}).then((r) => r.error ?? null)`), null);
   state = await js('window.bridge.state()');
   assert.equal(state.folder, folder);
-  await until(() => readTree(folder)['Garden/Roses.md'] === 'Prune in winter.\n', 'the notes');
+  await until(() => readTree(folder)['Garden/Roses.md'] === '# Roses\n\nPrune in winter.\n', 'the notes');
   fs.writeFileSync(path.join(folder, 'Garden', 'Beans.md'), 'New.\n');
   await until(() => phone.notesNow()['Garden/Beans.md'] === 'New.\n', 'a change from here');
   assert.deepEqual(Object.keys(readTree(folder)).sort(), ['Garden/Beans.md', 'Garden/Roses.md']);
   assert.ok(fs.existsSync(path.join(userData, 'sync', 'account.sealed')));
+  // The notes window, with the libraries that are in the file: the outline comes from the read view.
+  await js('document.getElementById("tab-notes").click()');
+  await until(() => js('(() => { const c = [...document.querySelectorAll(".note-card")].find((b) => b.dataset.rel === "Garden/Roses.md"); c?.click(); return !!c; })()'), 'the list');
+  await until(() => js('(() => { const b = document.querySelector(".note-bar [aria-label=Outline]"); if (document.querySelector(".note-bar .menu .h1")?.textContent === "Roses") return true; if (b.getAttribute("aria-expanded") === "false") b.click(); return false; })()'), 'the read view', 30_000);
+  await js('document.getElementById("mode").click()');
+  await until(() => js('document.getElementById("editor").shadowRoot?.querySelector(".cm-content")?.innerText.includes("Prune in winter.")'), 'the editor', 30_000);
   quit();
   await until(() => program.exitCode !== null, 'the end', 30_000);
   console.log(`built program: works (${path.basename(file)})`);

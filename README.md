@@ -1,14 +1,14 @@
 # LilyPad Bridge
 
-Your notes of [LilyPad Notes](https://github.com/vipemee/lilypad-notes) in a folder of your computer, encrypted ones included, kept in step both ways.
+Read and write your notes of [LilyPad Notes](https://github.com/vipemee/lilypad-notes) on your computer, encrypted ones included. They are in a folder of your computer, kept in step both ways.
 
-<img src="docs/images/notes.png" alt="LilyPad Bridge: the folders of the notes, one shared, one encrypted, all up to date" width="480">
+<img src="docs/images/window.png" alt="LilyPad Bridge: the folders, one shared, one encrypted, the list of notes, and a note being read" width="760">
 
 > **First beta.** It was tested with a simulated Murena account and a simulated phone, not yet with real ones. Keep a copy of your notes elsewhere for now.
 
 ## Why use it
 
-- **Write on a real keyboard**, with Obsidian, VSCodium or any other editor: the notes are plain text files, and the changes go to your phone.
+- **Write on a real keyboard**, here or with Obsidian, VSCodium or any other editor: the notes are plain text files, and the changes go to your phone.
 - **Read your encrypted folders on the computer.** On the server they are unreadable, so the Murena website and the Murena program only show scrambled files. LilyPad Bridge gets the keys from your phone.
 - **Keep a copy of all your notes**, readable without a network.
 - **Nothing else to set up:** it talks to your Murena account by itself, without the Murena desktop program.
@@ -38,9 +38,25 @@ There is nothing to install: the file is the program. Put it where it can stay, 
 
 <img src="docs/images/phone.png" alt="Step 3: the QR code to scan with LilyPad Notes, and the number to compare" width="480">
 
-Then open the folder and write. What you save is sent within seconds; what is written elsewhere comes within a minute. Closing the window does not stop it: it stays near the clock, and *Quit* is in its menu there.
+Then write, under *Notes*. What you write is sent within seconds; what is written elsewhere comes within a minute. Closing the window does not stop it: it stays near the clock, and *Quit* is in its menu there.
 
-## What you see
+## Reading and writing
+
+- **Find a note** by its folder or with the search, which forgives small typing mistakes.
+- **Read it** as on the phone: tables, tick boxes, pictures, formulas, diagrams, outline.
+- **Edit** shows its Markdown text, with buttons for the usual marks. It is saved by itself.
+- **Recipes**: a note with an "Ingredients" heading. *New*, *Recipe* asks the ingredients, proposed from your other recipes, then the steps. *Send ingredients*, in the menu of a recipe, copies those you tick, to be pasted in a list app or a message.
+- **Another editor at the same time** is no problem: if a note changes while you write in it, both changes are kept.
+- Keys: Ctrl+K search, Ctrl+N new note, Ctrl+E edit or read, Ctrl+F find in the note, F2 rename, Ctrl+S save now.
+
+An encrypted or shared folder is renamed on the phone only. Pictures on the web are loaded only when you click them, and a link asks before it opens your browser.
+
+## The state of your folders
+
+<img src="docs/images/notes.png" alt="Sync and settings: the folders of the notes, one shared, one encrypted, all up to date" width="480">
+
+Under *Sync and settings*:
+
 
 - **Shared**: the folder is shared with a group in LilyPad Notes. What you change here is on your account at once, and reaches the others when your phone syncs.
 - **Encrypted**: readable on your phone and in your folder, never on the server. Until the phone is paired, the folder is only listed.
@@ -85,7 +101,7 @@ Something else: [open an issue](https://github.com/vipemee/lilypad-bridge/issues
 
 ## For developers
 
-Electron, plain JavaScript, no bundler. `src/` does the work and knows nothing of Electron; `electron/` is the window and the tray icon. How it works and why: [docs/DESIGN.md](docs/DESIGN.md). The format of encrypted folders is in LilyPad Notes, [docs/LOCKED.md](https://github.com/vipemee/lilypad-notes/blob/main/docs/LOCKED.md). What it shares with HopMap Viewer is in [pond-desktop](https://github.com/vipemee/pond-desktop).
+Electron, plain JavaScript. `src/` does the work and knows nothing of Electron; `electron/` is the window and the tray icon; `editor/` is CodeMirror, which `npm run bundle` puts in one file with the libraries of the read view (done by itself before `start`, `test:e2e` and `dist`). How it works and why: [docs/DESIGN.md](docs/DESIGN.md). The format of encrypted folders is in LilyPad Notes, [docs/LOCKED.md](https://github.com/vipemee/lilypad-notes/blob/main/docs/LOCKED.md). What it shares with HopMap Viewer is in [pond-desktop](https://github.com/vipemee/pond-desktop).
 
 ```sh
 npm ci

@@ -517,7 +517,7 @@ const Notebook = (() => {
     if (!to) return;
     await save();
     if (isFolder) followFolder(rel, await ask('folderMove', rel, to.folder));
-    else follow(await ask('noteMove', rel, to.folder));
+    else if (note) follow(await ask('noteMove', note.rel, to.folder)); // its name since save()
   }
 
   async function removeNote() {

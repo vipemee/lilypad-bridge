@@ -1,5 +1,20 @@
 # LilyPad Bridge - what's new
 
+## 0.3.0-beta1 (not released yet)
+
+### New features
+- Your notes in the window: folders, list, search, and the read view of LilyPad Notes, with tables, tick boxes, pictures, formulas, diagrams and outline.
+- Writing notes, with buttons for the usual marks. Saved by itself. If a note is changed elsewhere meanwhile, both changes are kept.
+- New note, new folder, rename, move, delete. What is deleted goes to this computer's trash.
+- Recipes: a new recipe asks the ingredients and quantities, proposed from the other recipes, then the steps. "Send ingredients" copies them, to be pasted in a list app or a message.
+- The folder stays an ordinary one: Obsidian or any other editor can be used at the same time.
+
+### Good to know
+- The sync, the pairing and the settings are under "Sync and settings"; the state of the sync is always at the top.
+- An encrypted or shared folder is renamed on the phone only.
+- The file is a little larger.
+- Tested with a simulated account and phone only, so far.
+
 ## 0.2.0-beta1 (2026-12-31)
 
 The first version as a program of its own. Until now it came with LilyPad Notes (0.1.0), copied encrypted folders only and needed the Murena desktop program.

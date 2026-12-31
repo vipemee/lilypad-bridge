@@ -23,7 +23,7 @@
 - [x] LB-19 Editing with CodeMirror 6; saving, merging with what changes on the disk, nothing lost.
 - [x] LB-20 New note and folder, rename, move, delete.
 - [x] LB-21 Recipes: new recipe, "Send ingredients".
-- [ ] LB-22 End-to-end test in both languages, CI, README, owner tests ed1 and on.
+- [x] LB-22 End-to-end test in both languages, CI, README, owner tests ed1 and on.
 
 ## P2 — ideas, not decided
 - [ ] LB-12 Signing the Windows file.
