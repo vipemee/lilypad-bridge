@@ -434,7 +434,12 @@ const Notebook = (() => {
     const moved = r.rel !== note.rel;
     Object.assign(note, { rel: r.rel, title: r.title, text: r.text, fixed: r.fixed, state: r.state, soon: r.soon });
     if (r.told) say(t(`told${big(r.told)}`, { name: r.title, copy: r.copy }));
-    if (r.state === 'kept') timer = setTimeout(save, r.soon ? 500 : 4000);
+    if (r.soon || r.state === 'kept') timer = setTimeout(save, r.soon ? 500 : 4000);
+    if (note.fixed && note.editing) { // replaced by something that is not text
+      stopEditing();
+      show('note');
+      say(t('notText'));
+    }
     drawBar();
     if (!note.editing && (other || moved)) render();
     if (moved) drawList();

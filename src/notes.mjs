@@ -348,7 +348,7 @@ export class Notes {
   /**
    * The editor of the note [id] has [text]: makes the file hold it, and gives back what the editor is to show:
    * { state, text, rel, title, fixed, told }. state: 'saved'; 'kept', not saved but put aside ([soon]: worth trying again
-   * at once); 'gone', no longer in the folder and nothing to save; 'closed'. told: 'moved', 'back', 'merged',
+   * at once, also for 'saved' when somebody is writing the file); 'gone', no longer in the folder and nothing to save; 'closed'. told: 'moved', 'back', 'merged',
    * 'conflict' (with [copy]) or null.
    */
   async put(id, text) {
@@ -362,7 +362,7 @@ export class Notes {
       done = this.settle(o, text, typed);
     } catch (e) {
       if (!(e instanceof NotNow)) this.o.log(`not saved: ${e.code ?? e.name}`);
-      if (!typed) return { state: 'saved', ...this.says(o), text: o.text.text, told: null };
+      if (!typed) return { state: 'saved', soon: !!e.soon, ...this.says(o), text: o.text.text, told: null };
       this.keepDraft(o, text);
       return { state: 'kept', soon: !!e.soon, ...this.says(o), text, told: null };
     }
@@ -582,12 +582,11 @@ export class Notes {
     return to;
   }
 
-  /** Its links again; left as they are when somebody changed it at this very moment. */
+  /** Its links again, which an open note learns as any change on the disk; left as they are when somebody changed it at this very moment. */
   rewrite(rel, data, text) {
     try {
       this.kept.keep(rel, data);
       this.write(rel, data, Buffer.from(text, 'utf8'));
-      for (const o of this.opened.values()) if (o.rel === rel && o.data.equals(data)) this.take(o, Buffer.from(text, 'utf8'));
     } catch (e) {
       this.o.log(`links not written: ${e.code ?? e.name}`);
     }

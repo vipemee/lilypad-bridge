@@ -40,7 +40,7 @@ Object.assign(process.env, { APPDATA: path.join(root, 'appdata'), LOCALAPPDATA: 
 
 const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
 let window;
-const js = (code) => window.webContents.executeJavaScript(code);
+const js = (code) => window.webContents.executeJavaScript(code).catch((e) => { throw new Error(`${e.message}\n${code}`); });
 async function until(what, told, ms = 30_000) {
   for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) {
     try {
@@ -68,7 +68,7 @@ async function look(name) {
   await js(`(() => {
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) walk.currentNode.data = walk.currentNode.data.replaceAll(${JSON.stringify(home)}, 'C:\\\\Users\\\\Alice').replace(/127\\.0\\.0\\.1:\\d+/, 'murena.io');
-    document.activeElement?.blur();
+    if (!document.querySelector('.options:not([hidden]), .menu:not([hidden])')) document.activeElement?.blur();
   })()`);
   const tall = await js('document.documentElement.scrollHeight');
   const [w, h] = window.getContentSize();
@@ -124,7 +124,19 @@ async function run() {
   await until(() => BrowserWindow.getAllWindows().length, 'window');
   [window] = BrowserWindow.getAllWindows();
   const faults = [];
-  window.webContents.on('console-message', (e) => { if (['warning', 'error'].includes(e.level)) faults.push(e.message); });
+  const listen = () => window.webContents.on('console-message', (e) => { if (['warning', 'error'].includes(e.level)) faults.push(e.message); });
+  listen();
+  /** Closed as the user does, and opened again. */
+  const again = async () => {
+    const old = window;
+    old.close();
+    await until(() => old.isDestroyed(), 'closed');
+    app.emit('second-instance', {}, [], '');
+    await until(() => BrowserWindow.getAllWindows().length, 'window');
+    [window] = BrowserWindow.getAllWindows();
+    listen();
+    await until(() => js('document.readyState === "complete" && !!document.getElementById("tab-notes")?.textContent && !document.getElementById("notes").hidden'), 'the notes');
+  };
 
   // The page is shut in.
   const prefs = window.webContents.getLastWebPreferences();
@@ -192,7 +204,7 @@ async function run() {
   await until(async () => !(await dark()), 'light');
 
   // The notes.
-  await notesWindow({ folder, window, js, T, until, sleep, shows, click, look, asked, faults, answers: (n) => { answer = n; } });
+  await notesWindow({ folder, again, win: () => window, js, T, until, sleep, shows, click, look, asked, faults, phone, answers: (n) => { answer = n; } });
   await click(T.syncTab);
   fs.rmSync(path.join(folder, 'Holidays', 'Hostile.md'));
   const quiet = () => until(async () => (await js('document.getElementById("when").textContent')).startsWith(T.lastSync.split('{')[0]) && !(await text()).includes(T.restore), 'quiet');
@@ -245,7 +257,7 @@ async function run() {
   const before = phone.notesNow();
   await click(T.remove);
   await shows(T.folderTitle);
-  assert.deepEqual(trashed.sort(), ['Garden', 'Journal', 'Shopping.md']);
+  assert.deepEqual(trashed.sort(), ['Garden', 'Journal', 'Kitchen', 'Shopping.md']);
   assert.deepEqual(phone.notesNow(), before);
   await click(T.signOut);
   await shows(T.signInTitle);

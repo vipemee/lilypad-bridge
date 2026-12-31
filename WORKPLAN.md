@@ -20,9 +20,9 @@
 - [x] LB-16 Its design ([docs/DESIGN.md](docs/DESIGN.md), "The notes window").
 - [x] LB-17 The phone's rules for texts, links, search and recipes, with its tests.
 - [x] LB-18 Folders, list, search, and the phone's read view in a frame of its own.
-- [ ] LB-19 Editing with CodeMirror 6; saving, merging with what changes on the disk, nothing lost.
-- [ ] LB-20 New note and folder, rename, move, delete.
-- [ ] LB-21 Recipes: new recipe, "Send ingredients".
+- [x] LB-19 Editing with CodeMirror 6; saving, merging with what changes on the disk, nothing lost.
+- [x] LB-20 New note and folder, rename, move, delete.
+- [x] LB-21 Recipes: new recipe, "Send ingredients".
 - [ ] LB-22 End-to-end test in both languages, CI, README, owner tests ed1 and on.
 
 ## P2 — ideas, not decided

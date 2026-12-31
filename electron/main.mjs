@@ -45,6 +45,7 @@ function open() {
   window.once('ready-to-show', () => window?.show());
   notes.keep(window);
   window.on('focus', () => tell());
+  window.on('query-session-end', () => window?.webContents.send('flush')); // Windows is shutting down
   window.on('close', (event) => {
     if (flushing?.done) return;
     event.preventDefault();
