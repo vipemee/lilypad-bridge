@@ -26,7 +26,7 @@ if (process.platform === 'linux' && process.env.CI) {
   app.commandLine.appendSwitch('password-store', 'gnome-libsecret');
 }
 
-const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'lilypad-bridge-e2e-')));
+const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'lilypad-notes-desktop-e2e-')));
 const home = path.join(root, 'home');
 const userData = path.join(root, 'userData');
 fs.mkdirSync(home);
@@ -272,7 +272,7 @@ let code = 0;
 app.on('will-quit', () => { process.exitCode = code; });
 run().then(() => console.log(`e2e: passed (${lang})`), async (e) => {
   console.error('e2e: failed', e);
-  if (window && !window.isDestroyed()) fs.writeFileSync(path.join(os.tmpdir(), 'lilypad-bridge-e2e-failed.png'), (await window.webContents.capturePage()).toPNG());
+  if (window && !window.isDestroyed()) fs.writeFileSync(path.join(os.tmpdir(), 'lilypad-notes-desktop-e2e-failed.png'), (await window.webContents.capturePage()).toPNG());
   code = 1;
 }).finally(() => {
   setTimeout(() => {

@@ -35,10 +35,10 @@ test('there is a text for each code that the modules give', () => {
 });
 
 test('the phone’s button is named as in LilyPad Notes', () => {
-  assert.match(catalogues.en.phone1, /LilyPad Notes > menu > “Associated device” > “Pair LilyPad Bridge…”/);
+  assert.match(catalogues.en.phone1, /LilyPad Notes > menu > “Associated device” > “Pair LilyPad Notes Desktop…”/);
   assert.match(catalogues.en.phone1Older, /older than 0\.1\.0-beta18: scan the code with the phone’s camera app/);
   assert.match(catalogues.en.forgetText, /menu > “Associated device” > “Unpair…”/);
-  assert.match(catalogues.fr.phone1, /LilyPad Notes > menu > «\sAppareil associé\s» > «\sAssocier LilyPad Bridge…\s»/);
+  assert.match(catalogues.fr.phone1, /LilyPad Notes > menu > «\sAppareil associé\s» > «\sAssocier LilyPad Notes Desktop…\s»/);
   assert.match(catalogues.fr.phone1Older, /0\.1\.0-beta18\s: scannez le code avec l’appareil photo du téléphone/);
   assert.match(catalogues.fr.forgetText, /menu > «\sAppareil associé\s» > «\sDissocier…\s»/);
 });

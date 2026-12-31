@@ -1,4 +1,4 @@
-// LilyPad Bridge: the window and the tray icon around src/bridge.mjs, where all the work is done.
+// LilyPad Notes Desktop: the window and the tray icon around src/bridge.mjs, where all the work is done.
 import { app, BrowserWindow, Menu, Tray, dialog, ipcMain, nativeImage, safeStorage, shell } from 'electron';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,7 +13,7 @@ import { Bridge, SERVER } from '../src/bridge.mjs';
 import { notesWindow } from './notes-main.mjs';
 import { catalogues } from './texts.mjs';
 
-const RELEASES = 'https://github.com/vipemee/lilypad-bridge/releases';
+const RELEASES = 'https://github.com/vipemee/lilypad-notes-desktop/releases';
 const HIDDEN = '--hidden'; // started with the computer: only the tray icon
 const here = path.dirname(fileURLToPath(import.meta.url));
 const page = path.join(here, 'index.html');
@@ -22,7 +22,8 @@ const icon = path.join(here, 'icon.png');
 
 const words = createTexts(catalogues);
 const { t } = words;
-const autostart = startWithComputer({ app, name: 'LilyPad Bridge', id: 'io.github.vipemee.lilypad.bridge', args: [HIDDEN] });
+// On Windows the name is the key of the entry: another one would leave the entry made when this was LilyPad Bridge.
+const autostart = startWithComputer({ app, name: process.platform === 'win32' ? 'LilyPad Bridge' : 'LilyPad Notes Desktop', id: 'io.github.vipemee.lilypad.bridge', args: [HIDDEN] });
 let window = null;
 let tray = null; // kept, else it goes with the garbage
 let bridge = null;
@@ -40,7 +41,7 @@ function open() {
   window = secureWindow({ BrowserWindow }, {
     isPage,
     network: (address) => !/^(https?|wss?|ftp):/i.test(address), // nothing in the window comes from the network
-    options: { width: 1140, height: 800, minWidth: 420, minHeight: 480, title: 'LilyPad Bridge', icon, show: false, webPreferences: { preload: path.join(here, 'preload.cjs'), spellcheck: false } }, // its dictionaries would be downloaded
+    options: { width: 1140, height: 800, minWidth: 420, minHeight: 480, title: 'LilyPad Notes Desktop', icon, show: false, webPreferences: { preload: path.join(here, 'preload.cjs'), spellcheck: false } }, // its dictionaries would be downloaded
   });
   window.once('ready-to-show', () => window?.show());
   notes.keep(window);
@@ -110,7 +111,7 @@ function tell() {
       notes.use(bridge.settings.folder);
       notes.changed();
     }
-    tray?.setToolTip(`LilyPad Bridge${bridge.stopped ? `\n${t('trayStopped')}` : ''}`);
+    tray?.setToolTip(`LilyPad Notes Desktop${bridge.stopped ? `\n${t('trayStopped')}` : ''}`);
   }, 100);
 }
 
@@ -202,7 +203,7 @@ function calls() {
 }
 
 function fatal(key) {
-  dialog.showErrorBox('LilyPad Bridge', t(key));
+  dialog.showErrorBox('LilyPad Notes Desktop', t(key));
   app.quit();
 }
 
@@ -215,7 +216,7 @@ async function begin() {
   const dir = path.join(app.getPath('userData'), 'sync');
   fs.mkdirSync(dir, { recursive: true });
   const it = new Bridge({
-    dir, name: os.hostname(), userAgent: `LilyPad Bridge ${app.getVersion()}`,
+    dir, name: os.hostname(), userAgent: `LilyPad Notes Desktop ${app.getVersion()}`,
     account: secretFile(safeStorage, path.join(dir, 'account.sealed')),
     pairing: secretFile(safeStorage, path.join(app.getPath('userData'), 'bridge', 'pairing.sealed')),
     log: (m) => console.log(m), changed: tell,
@@ -230,7 +231,7 @@ async function begin() {
   calls();
   Menu.setApplicationMenu(process.platform === 'darwin' ? Menu.getApplicationMenu() : null);
   tray = new Tray(nativeImage.createFromPath(icon).resize({ width: 16, height: 16 }));
-  tray.setToolTip('LilyPad Bridge');
+  tray.setToolTip('LilyPad Notes Desktop');
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: t('show'), click: open }, { label: t('syncNow'), click: () => { bridge.run().catch(() => {}); } }, { type: 'separator' }, { label: t('quit'), click: () => app.quit() },
   ]));
@@ -255,7 +256,7 @@ if (onlyOne(app, open)) {
   if (fs.existsSync(path.join(data, 'bridge')) && !fs.existsSync(path.join(data, 'sync'))) {
     app.whenReady().then(() => {
       words.use([...app.getPreferredSystemLanguages(), app.getLocale()]);
-      dialog.showErrorBox('LilyPad Bridge', t('oldRuns'));
+      dialog.showErrorBox('LilyPad Notes Desktop', t('oldRuns'));
       app.exit();
     });
   } else app.exit();
