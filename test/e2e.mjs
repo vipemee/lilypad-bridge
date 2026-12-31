@@ -8,8 +8,11 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { app, BrowserWindow, dialog, nativeTheme, safeStorage, shell } from 'electron';
+// Before the program is ready, as in the program itself: it names the address of the read view.
+import '../electron/reader.mjs';
 import { fakeCloud } from 'pond-desktop/testing';
 import { newPairing } from '../src/format.mjs';
+import { notesWindow } from './e2e-notes.mjs';
 import { Phone, phoneSays } from './phone.mjs';
 import { readTree, watchSecrets } from './world.mjs';
 
@@ -176,7 +179,7 @@ async function run() {
   await click(T.syncNow);
   await until(() => readTree(folder)['Journal/Tuesday.md'] === 'Edited on the phone.\n' && readTree(folder)['Holidays/Train.md'] === 'Track 9\n', 'changes from the phone');
   await until(async () => (await js('document.querySelectorAll(".state.ok").length')) === 4 && (await text()).includes(T.lastSync.split('{')[0]), 'all up to date');
-  assert.equal(await js('document.querySelectorAll(".chip.locked").length + "," + document.querySelectorAll(".chip.shared").length'), '1,1');
+  assert.equal(await js('document.querySelectorAll("#main .chip.locked").length + "," + document.querySelectorAll("#main .chip.shared").length'), '1,1');
   await look('4-notes');
 
   // Drawn in dark too.
@@ -188,6 +191,14 @@ async function run() {
   nativeTheme.themeSource = 'light';
   await until(async () => !(await dark()), 'light');
 
+  // The notes.
+  await notesWindow({ folder, window, js, T, until, sleep, shows, click, look, asked, faults, answers: (n) => { answer = n; } });
+  await click(T.syncTab);
+  fs.rmSync(path.join(folder, 'Holidays', 'Hostile.md'));
+  const quiet = () => until(async () => (await js('document.getElementById("when").textContent')).startsWith(T.lastSync.split('{')[0]) && !(await text()).includes(T.restore), 'quiet');
+  await until(() => !phone.notesNow()['Holidays/Hostile.md'], 'one deleted');
+  await quiet();
+
   // A question, put back, then allowed.
   fs.rmSync(path.join(folder, 'Holidays'), { recursive: true });
   await shows(T.restore);
@@ -195,6 +206,7 @@ async function run() {
   await look('6-question');
   await click(T.restore);
   await until(() => readTree(folder)['Holidays/Train.md'] === 'Track 9\n', 'put back');
+  await quiet();
   fs.rmSync(path.join(folder, 'Holidays'), { recursive: true });
   await shows(T.restore);
   answer = 1; // cancel

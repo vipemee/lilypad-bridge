@@ -10,6 +10,7 @@ import { hasKeychain, secretFile } from 'pond-desktop/secrets';
 import { onlyOne, openInBrowser, pageCalls, pageOf, secureWindow, startWithComputer } from 'pond-desktop/shell';
 import { createTexts } from 'pond-desktop/texts';
 import { Bridge, SERVER } from '../src/bridge.mjs';
+import { notesWindow } from './notes-main.mjs';
 import { catalogues } from './texts.mjs';
 
 const RELEASES = 'https://github.com/vipemee/lilypad-bridge/releases';
@@ -25,6 +26,8 @@ const autostart = startWithComputer({ app, name: 'LilyPad Bridge', id: 'io.githu
 let window = null;
 let tray = null; // kept, else it goes with the garbage
 let bridge = null;
+let notes = null; // the notes window, see notes-main.mjs
+let flushing = null; // the page saves what is being written, before the window closes: { answer, wait, done }
 
 function open() {
   if (!bridge) return;
@@ -36,14 +39,39 @@ function open() {
   }
   window = secureWindow({ BrowserWindow }, {
     isPage,
-    options: { width: 720, height: 820, minWidth: 420, minHeight: 480, title: 'LilyPad Bridge', icon, show: false, webPreferences: { preload: path.join(here, 'preload.cjs') } },
+    network: (address) => !/^(https?|wss?|ftp):/i.test(address), // nothing in the window comes from the network
+    options: { width: 1140, height: 800, minWidth: 420, minHeight: 480, title: 'LilyPad Bridge', icon, show: false, webPreferences: { preload: path.join(here, 'preload.cjs'), spellcheck: false } }, // its dictionaries would be downloaded
   });
   window.once('ready-to-show', () => window?.show());
+  notes.keep(window);
+  window.on('focus', () => tell());
+  window.on('close', (event) => {
+    if (flushing?.done) return;
+    event.preventDefault();
+    flush().then(() => window?.destroy());
+  });
   window.on('closed', () => {
     window = null;
+    flushing = null;
     bridge.hurry(false);
+    notes.use(null);
   });
+  notes.use(bridge.settings.folder);
   window.loadFile(page);
+}
+
+/** The page saves what is being written; not waited for longer than that when it no longer answers. */
+function flush() {
+  if (!flushing) {
+    const mine = { done: false };
+    flushing = mine;
+    mine.wait = new Promise((done) => {
+      mine.answer = done;
+      setTimeout(done, 4000);
+      window.webContents.send('flush');
+    }).then(() => { mine.done = true; });
+  }
+  return flushing.wait;
 }
 
 /** The readable copy that the first bridge (0.1.0) made: only to tell where it still is. Its settings are not used. */
@@ -76,7 +104,11 @@ let telling = null;
 function tell() {
   telling ??= setTimeout(() => {
     telling = null;
-    window?.webContents.send('state', state());
+    if (window) {
+      window.webContents.send('state', state());
+      notes.use(bridge.settings.folder);
+      notes.changed();
+    }
     tray?.setToolTip(`LilyPad Bridge${bridge.stopped ? `\n${t('trayStopped')}` : ''}`);
   }, 100);
 }
@@ -96,16 +128,17 @@ async function useFolder(folder) {
 /** What the page may ask. An error is told by its code only: no address, name or path. */
 function calls() {
   const handle = pageCalls(ipcMain, { window: () => window, isPage });
-  const on = (name, work) => handle(name, async (...args) => {
+  const answer = (name, work, after) => handle(name, async (...args) => {
     try {
       return (await work(...args)) ?? {};
     } catch (e) {
       console.error(`${name}: ${e.code ?? e.name}`);
       return { error: e.code ?? 'other' };
     } finally {
-      tell();
+      after();
     }
   });
+  const on = (name, work) => answer(name, work, tell);
   const text = (s) => (typeof s === 'string' ? s.trim() : '');
 
   on('texts', () => ({ lang: words.language(), dates: words.dates(), all: words.all() }));
@@ -160,6 +193,11 @@ function calls() {
   });
   on('releases', async () => { await openInBrowser(shell, RELEASES); });
   on('quit', () => app.quit());
+  on('flushed', () => { flushing?.answer(); });
+  notes = notesWindow({
+    dir: path.join(app.getPath('userData'), 'sync', 'notes'), bridge, t, sure, on: (name, work) => answer(name, work, () => {}),
+    tell: (channel, what) => window?.webContents.send(channel, what),
+  });
 }
 
 function fatal(key) {
@@ -203,7 +241,12 @@ async function begin() {
 
 if (onlyOne(app, open)) {
   app.on('window-all-closed', () => {}); // it goes on in the tray
-  app.on('before-quit', () => bridge?.stop());
+  app.on('before-quit', (event) => {
+    if (window && !flushing?.done) {
+      event.preventDefault();
+      flush().then(() => app.quit());
+    } else bridge?.stop();
+  });
   app.whenReady().then(begin);
 } else {
   // The first bridge (0.1.0) has the same folder, so the one that runs may be it: this one never ran here then.

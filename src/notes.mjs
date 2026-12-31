@@ -35,6 +35,7 @@ export class Refused extends Error {
 class NotNow extends Error {
   constructor(soon = false) {
     super('not now');
+    this.code = 'now';
     this.soon = soon;
   }
 }
@@ -445,7 +446,10 @@ export class Notes {
     const now = await this.put(id, seen);
     if (now.state !== 'saved' || now.text !== seen || o.fixed) return now;
     const next = tick(o.text.original, line, checked);
-    return next === null ? now : this.put(id, new Editable(next).text);
+    if (next === null) return now;
+    const { text } = new Editable(next);
+    const r = await this.put(id, text);
+    return { ...r, ticked: r.text === text };
   }
 
   // ── what could not be saved ──────────────────────────────────────────────

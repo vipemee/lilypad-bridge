@@ -19,7 +19,7 @@
 ## P1 — the notes window (owner, 2026-12-30; replaces the idea LB-11)
 - [x] LB-16 Its design ([docs/DESIGN.md](docs/DESIGN.md), "The notes window").
 - [x] LB-17 The phone's rules for texts, links, search and recipes, with its tests.
-- [ ] LB-18 Folders, list, search, and the phone's read view in a frame of its own.
+- [x] LB-18 Folders, list, search, and the phone's read view in a frame of its own.
 - [ ] LB-19 Editing with CodeMirror 6; saving, merging with what changes on the disk, nothing lost.
 - [ ] LB-20 New note and folder, rename, move, delete.
 - [ ] LB-21 Recipes: new recipe, "Send ingredients".

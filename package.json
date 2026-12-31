@@ -13,9 +13,13 @@
   "type": "module",
   "main": "electron/main.mjs",
   "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "prestart": "npm run bundle",
     "start": "electron .",
     "test": "node --test \"test/*.test.mjs\"",
+    "pretest:e2e": "npm run bundle",
     "test:e2e": "electron test/e2e.mjs",
+    "predist": "npm run bundle",
     "dist": "electron-builder --publish never",
     "test:built": "node test/portable.mjs"
   },

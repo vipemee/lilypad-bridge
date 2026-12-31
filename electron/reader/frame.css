@@ -1,0 +1,6 @@
+/* What a wide window needs over the phone's reader.css. */
+:root { color-scheme: light dark; }
+body.dark { --bg: #12201A; --soft: #1B2E25; }
+body { font-family: system-ui, "Segoe UI", Ubuntu, sans-serif; }
+article { max-width: 800px; margin: 0 auto; padding: 12px 28px 40vh; }
+article img { max-height: 70vh; width: auto; }
