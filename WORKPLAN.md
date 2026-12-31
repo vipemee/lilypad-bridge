@@ -2,7 +2,7 @@
 
 ## P0 — 0.3.0-beta2: the new name (owner, 2026-12-31)
 LilyPad Bridge becomes LilyPad Notes Desktop, and the repository `lilypad-notes-desktop`. Entries below keep the name of their time.
-- [ ] LB-23 The name in the program, the files to download, the guide and the pictures; sign-in, folder and pairing kept.
+- [x] LB-23 The name in the program, the files to download, the guide and the pictures; sign-in, folder and pairing kept.
 - [x] LB-24 The same in LilyPad Notes (its WORKPLAN, section 26).
 - [x] LB-25 The repository renamed on GitHub.
 - [ ] LB-26 Released, and confirmed by the owner tests nd1 and nd2.
