@@ -1,13 +1,8 @@
 # Checklist — tasks for the owner
 
-## Before the first release
-
-- [ ] Merge the two draft pull requests (pond-desktop, then lilypad-bridge), once the tests lb1 to lb12 or part of them satisfy you. The file to try is made by `npm run dist`, or by the job "built" of the CI (artifact).
-- [ ] Say when the tag `v0.2.0-beta1` may be pushed: it makes the pre-release.
-
 ## Try 0.2.0-beta1
 
-Best with a test account, or with a copy of your notes put aside first: it was never used on a real account.
+From the [release page](https://github.com/vipemee/lilypad-bridge/releases/tag/v0.2.0-beta1). Best with a copy of your notes put aside first.
 
 - [ ] **lb1** Quit and uninstall the old LilyPad Bridge, start the new file. First screen: is it clear what it does and why? (If the old one still runs, a message says to quit it.)
 - [ ] **lb2** "Sign in with the browser": Murena's page opens, and the program goes on by itself after you agree. In your account's security settings there is a new entry "LilyPad Bridge".

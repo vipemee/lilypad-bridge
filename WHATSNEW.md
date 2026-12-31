@@ -1,6 +1,6 @@
 # LilyPad Bridge - what's new
 
-## 0.2.0-beta1 (not released yet)
+## 0.2.0-beta1 (2026-12-31)
 
 The first version as a program of its own. Until now it came with LilyPad Notes (0.1.0), copied encrypted folders only and needed the Murena desktop program.
 
