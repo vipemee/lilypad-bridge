@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+        env:
+          ROUNDS: 100
+      - name: Runtime dependencies have no known advisory
+        run: npm audit --omit=dev
+
+  built:
+    # The real program, then the file that users get, each against a server in memory.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      APPIMAGE_EXTRACT_AND_RUN: 1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run dist
+      - if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          npm run test:e2e
+          npm run test:built -- release/*.exe
+      # A screen and a keyring of their own: without a keyring the program refuses to start.
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb gnome-keyring libsecret-1-0 dbus-x11
+          dbus-run-session -- bash -c 'echo "" | gnome-keyring-daemon --unlock --components=secrets >/dev/null; xvfb-run -a npx electron --no-sandbox --password-store=gnome-libsecret test/e2e.mjs && xvfb-run -a npm run test:built -- release/*.AppImage'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ runner.os }}
+          path: |
+            release/*.exe
+            release/*.AppImage
+          if-no-files-found: error
