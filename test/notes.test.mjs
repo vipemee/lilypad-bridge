@@ -379,7 +379,7 @@ test('a new recipe, with what the others propose, and the one not finished', asy
   await next.use(w.folder);
   assert.deepEqual(next.recipe(), form);
   assert.equal(next.createRecipe(form, { ingredients: 'Ingrédients', steps: 'Recette' }), 'Food/Crêpes.md');
-  assert.equal(w.here()['Food/Crêpes.md'], '# Crêpes\n\n## Ingrédients\n\n- Lait : 50 cl\n\n## Recette\n\nMix.\n');
+  assert.equal(w.here()['Food/Crêpes.md'], '# 🍽️ Crêpes\n\n## 🛒 Ingrédients\n\n- Lait : 50 cl\n\n## 🍳 Recette\n\nMix.\n');
   assert.equal(next.recipe(), null);
   assert.deepEqual(next.propose('lait'), ['Lait']);
   assert.equal(next.view(w.here()['Food/Crêpes.md']).recipe, true);

@@ -22,6 +22,7 @@ After lb1 to lb5 below. Best with a copy of your notes put aside first.
 - [ ] **ed9** With all your real notes: does the window open fast, and does the search answer at once?
 - [ ] **ed10** The keys at the bottom of the empty window (Ctrl+K, Ctrl+N, Ctrl+E, Ctrl+F, F2), dark mode, and a narrow window.
 - [ ] **ed12** (0.3.0-beta2) New recipe: "Pour combien de personnes ?" comes first. Enter 4 and finish: the note says "Pour 4 personnes", and on the phone "Adapter les quantités" starts from 4.
+- [ ] **ed13** (next version) New recipe for 4, with three steps on three lines: signs in the title and the headings, "👥 **Pour 4 personnes**" under "🛒 Ingrédients", steps numbered.
 - [ ] **ed11** On Linux, if you have one at hand: ed1 to ed3.
 
 ## Try the sync (since 0.2.0-beta1)

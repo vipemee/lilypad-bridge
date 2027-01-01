@@ -330,7 +330,7 @@ export async function notesWindow({ folder, win, again, js, T, until, sleep, sho
   await shot('12-recipe-steps');
   await q('one("#recipe-save").click()');
   await seen('Knead, rest, bake.');
-  assert.match(read('Kitchen/Flat bread.md'), new RegExp(`^${T.forPeople.replace('{count}', '4')}\\n\\n## ${T.ingredients}\\n\\n- flour : 250 g\\n- salt\\n\\n## ${T.recipe}\\n\\nKnead, rest, bake\\.`, 'm'));
+  assert.match(read('Kitchen/Flat bread.md'), new RegExp(`^## 🛒 ${T.ingredients}\\n\\n👥 \\*\\*${T.forPeople.replace('{count}', '4')}\\*\\*\\n\\n- flour : 250 g\\n- salt\\n\\n## 🍳 ${T.recipe}\\n\\nKnead, rest, bake\\.`, 'mu'));
   const { writeText } = clipboard;
   let copied = null;
   clipboard.writeText = (said_) => { copied = said_; };

@@ -8,6 +8,8 @@ const TITLE = /^[^\p{L}]*ingr[eé]dients?(?!\p{L}).*$/iu;
 const FENCE = /^\s*(```|~~~)/;
 const MARKER = /^\s*(?:>\s*)*(?:(?:[-*+•]|\d+[.)])(?:\s+|$))?(?:\[[ xX]?\]\s*|[☐☑☒]\s*)?/u;
 const LISTED = /^\s*(?:>\s*)*(?:[-*+•]|\d+[.)])\s+.*$|^\s*[☐☑☒].*$/u;
+/** "For 4 people" alone on its line, as recipe() writes it. */
+const FOR_PEOPLE = /^[^\p{L}\d]*(?:pour|for)\s+\d{1,3}\s+(?:personnes?|people|persons?)[^\p{L}\d]*$/iu;
 const RULE = /^\s*\|?[\s:|-]*-[\s:|-]*$/;
 
 /** A bullet, a box or a line of dashes alone says nothing. */
@@ -45,7 +47,7 @@ function lines(rows) {
     } else if (LISTED.test(row) || !listed) value = plain(row.replace(MARKER, ''));
     else return;
     // "For the dough:" announces, it is not bought.
-    if (said(value) && !value.endsWith(':')) out.push(value);
+    if (said(value) && !value.endsWith(':') && !FOR_PEOPLE.test(value)) out.push(value);
   });
   return out;
 }
@@ -140,13 +142,26 @@ export const message = (items) => items.map((i) => (i.quantity ? `- ${i.name} ×
 /** For how many a recipe can be: a number from 1 to 999, or '' when it does not say. */
 export const isPeople = (typed) => typed === '' || (/^\d{1,3}$/.test(typed) && Number(typed) > 0);
 
+/** What a text with Markdown of its own has somewhere: a list, a heading, a quote, a table, a picture, a fence, a rule. */
+const MARKED = /^\s*(?:[-*+•]\s|\d+[.)]\s|#{1,6}\s|[>|☐☑☒]|!\[|```|~~~|-{3,}\s*$)/u;
+
+/** One step a line, numbered; a single one, or a text that has its own Markdown, stays as it was typed. */
+function numbered(text) {
+  const rows = rowsOf(text.trim());
+  const steps = rows.map((r) => r.trim()).filter(Boolean);
+  if (!steps.length) return '';
+  if (steps.length === 1 || rows.some((r) => MARKED.test(r))) return `${text.trim()}\n`;
+  return steps.map((s, i) => `${i + 1}. ${s}\n`).join('');
+}
+
 /**
  * A title, the ingredients as a list, then the recipe itself. [words]: the headings, { ingredients, steps }. [people]:
- * "For 4 people", as the phone reads it; above the heading, where it is never taken for an ingredient.
+ * "For 4 people", as the phone reads it; never taken for an ingredient. The signs are only in the headings and that
+ * line: one in an ingredient would go to the list app.
  */
 export function recipe(title, words, items, steps, people = '') {
   const list = items.map(writeLine).filter(Boolean).map((l) => `- ${l}\n`).join('');
-  return `# ${title}\n\n${people && `${people}\n\n`}## ${words.ingredients}\n\n${list}\n## ${words.steps}\n\n${steps.trim() ? `${steps.trim()}\n` : ''}`;
+  return `# 🍽️ ${title}\n\n## 🛒 ${words.ingredients}\n\n${people && `👥 **${people}**\n\n`}${list}\n## 🍳 ${words.steps}\n\n${numbered(steps)}`;
 }
 
 // ── proposals ──────────────────────────────────────────────────────────────
