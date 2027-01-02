@@ -134,7 +134,7 @@ CodeMirror puts its styles in a shadow root as constructed sheets, which the pag
 The folder is listed, then read, without blocking the window; files that did not change are not read again. The list is drawn by parts. All is in memory, and let go when the window is closed.
 
 ### Recipes
-As on the phone: a note with an "Ingredients" heading. New recipe: a name, for how many people it is (may stay empty; written "For 4 people" above the "Ingredients" heading, where the phone reads it to adapt the quantities), the ingredients one by one with their quantities, proposed from the other recipes, then the steps. "Send ingredients", for recipes only: what is not needed is unticked and the rest is copied, as `- name × quantity`, to be pasted in a list app or a message.
+As on the phone: a note with an "Ingredients" heading. New recipe: a name, for how many people it is (may stay empty; written "👥 **For 4 people**" under the "Ingredients" heading, where the phone reads it to adapt the quantities), the ingredients one by one with their quantities, proposed from the other recipes, then the steps, numbered, one a line. The signs in the title and the headings are the phone's. "Send ingredients", for recipes only: what is not needed is unticked and the rest is copied, as `- name × quantity`, to be pasted in a list app or a message.
 
 ### Not here
 Pins and previous versions (they are the phone's), adding pictures, sorting by last opened.

@@ -189,7 +189,7 @@ test('a recipe is a note with an “Ingredients” heading', () => {
 });
 
 test('nothing empty is ever sent', () => {
-  assert.equal(recipe('Crêpes', FR, [], ' \n'), '# Crêpes\n\n## Ingrédients\n\n\n## Recette\n\n');
+  assert.equal(recipe('Crêpes', FR, [], ' \n'), '# 🍽️ Crêpes\n\n## 🛒 Ingrédients\n\n\n## 🍳 Recette\n\n');
   for (const empty of ['-', '- ', '*', '+ ', '1.', '- [ ]', '- [ ] ', '- [x]', '[ ]', '> -', '---', '***', '- **  **', '☐']) {
     assert.deepEqual(ingredientsOf(`## Ingredients\n\n${empty}\n\n## Recipe\nstir\n`), [], empty);
     assert.deepEqual(selected(empty), [], empty);
@@ -203,14 +203,24 @@ const item = (name, quantity = '') => ({ name, quantity });
 test('a recipe is written and read back with its quantities', () => {
   const items = [item('Farine', '250 g'), item('Sel'), item('Pâte : la meilleure', 'un  peu'), item(' '), item('2 grosses tomates', '1 kg')];
   const note = recipe('Crêpes', FR, items, 'Mélanger.\n\nCuire.\n');
-  assert.equal(note, '# Crêpes\n\n## Ingrédients\n\n- Farine : 250 g\n- Sel\n- Pâte - la meilleure : un peu\n- 2 grosses tomates : 1 kg\n\n## Recette\n\nMélanger.\n\nCuire.\n');
+  assert.equal(note, '# 🍽️ Crêpes\n\n## 🛒 Ingrédients\n\n- Farine : 250 g\n- Sel\n- Pâte - la meilleure : un peu\n- 2 grosses tomates : 1 kg\n\n## 🍳 Recette\n\n1. Mélanger.\n2. Cuire.\n');
   const read = ingredientsOf(note).map(splitLine);
   assert.deepEqual(read, [item('Farine', '250 g'), item('Sel'), item('Pâte - la meilleure', 'un peu'), item('2 grosses tomates', '1 kg')]);
   assert.equal(message(read.slice(0, 2)), '- Farine × 250 g\n- Sel');
 });
 
+test('steps are numbered unless they have their own marks', () => {
+  const steps = (text) => recipe('Crêpes', FR, [], text).split('Recette\n\n')[1];
+  assert.equal(steps('\n Mélanger 3 œufs.\r\n\r\n**Cuire** 1 h. \n'), '1. Mélanger 3 œufs.\n2. **Cuire** 1 h.\n');
+  assert.equal(steps('200 g de farine suffisent.'), '200 g de farine suffisent.\n');
+  for (const own of ['- Mélanger.\n- Cuire.', '1. Mélanger.\n2. Cuire.', '### Pâte\nMélanger.', 'Mélanger.\n\n> Un conseil', 'Cuire.\n![[photo.jpg]]']) assert.equal(steps(own), `${own}\n`);
+});
+
 test('a recipe says for how many it is, never as an ingredient', () => {
-  assert.equal(recipe('Crêpes', FR, [item('Sel')], 'Cuire.', 'Pour 4 personnes'), '# Crêpes\n\nPour 4 personnes\n\n## Ingrédients\n\n- Sel\n\n## Recette\n\nCuire.\n');
+  for (const people of ['👥 **Pour 4 personnes**', 'For 1 person', 'Pour 6 personnes :']) {
+    assert.deepEqual(ingredientsOf(`## Ingrédients\n\n${people}\n\nfarine\n2 parts de fromage\n`), ['farine', '2 parts de fromage'], people);
+  }
+  assert.equal(recipe('Crêpes', FR, [item('Sel')], 'Cuire.', 'Pour 4 personnes'), '# 🍽️ Crêpes\n\n## 🛒 Ingrédients\n\n👥 **Pour 4 personnes**\n\n- Sel\n\n## 🍳 Recette\n\nCuire.\n');
   assert.deepEqual(ingredientsOf(recipe('Crêpes', FR, [], '', 'Pour 4 personnes')), []);
   for (const good of ['', '1', '12', '999', '04']) assert.equal(isPeople(good), true, good);
   for (const bad of ['0', '000', '1000', '-1', '2,5', 'x', ' ']) assert.equal(isPeople(bad), false, bad);

@@ -34,6 +34,8 @@ LilyPad Bridge becomes LilyPad Notes Desktop, and the repository `lilypad-notes-
 - [x] LB-22 End-to-end test in both languages, CI, README, owner tests ed1 and on.
 - [x] LB-27 A new recipe asks for how many people it is, as in LilyPad Notes (its WORKPLAN, section 27) (owner, 2026-12-31).
 - [ ] LB-28 Confirmed by the owner test ed12.
+- [x] LB-29 A new recipe looks like the reformatted ones, as in LilyPad Notes (its WORKPLAN, section 28) (owner, 2027-01-01).
+- [ ] LB-30 Released, and confirmed by the owner test ed13.
 
 ## P2 — ideas, not decided
 - [ ] LB-12 Signing the Windows file.
